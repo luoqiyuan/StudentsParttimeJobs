@@ -1,0 +1,30 @@
+<div class="col-md-2 ">
+
+    <div class=" align-items-center d-flex  flex-column left_colum" style="height: 100%;">
+
+        <div class="flex-fill align-self-center">
+
+            <h2 class="left ">注册管理</h2>
+            {% if request.user.id %}
+{#            <a class="dropdown-item" href="{% url 'accounts:reader_detail' request.user.id %}">信息变更</a>#}
+            {% endif %}
+
+            <a href="{#% url 'accounts:change_password' %#}">修改密码</a>
+            <a href="{#% url 'accounts:logout' %#}">退出系统</a>
+
+        </div>
+
+        <div class="flex-fill">
+            <h2 class="left">个人中心</h2>
+            <a href="{#% url 'accounts:borrow_record' %#}">我的简历</a>
+            <a href="{#% url 'accounts:borrow_record_history' %#}">投递记录</a>
+            <a href="{#% url 'accounts:borrow_record_history' %#}">聊天记录</a>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+

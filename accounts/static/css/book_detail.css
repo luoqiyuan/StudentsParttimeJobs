@@ -1,0 +1,116 @@
+.booksinfo {
+			padding: 25px 40px 20px 40px;
+			background-color: #fff;
+		}
+
+		.booksinfo .title {
+
+			color: #0078bd;
+
+			font-size: 18px;
+
+			font-weight: bold;
+
+			margin: 0 0 15px 0;
+
+		}
+
+		.booksinfo .infocon {
+			overflow: hidden;
+			zoom: 1;
+		}
+
+		.infocon .infoleft {
+			float: left;
+			text-align: center;
+		}
+
+		.infocon .infoleft .img {
+			display: block;
+			margin: 0 0 15px 0;
+		}
+
+		.infocon .infoleft .zoom {
+
+			background: url(../images/ico.png) no-repeat left -488px;
+
+			padding: 0 0 0 20px;
+
+		}
+
+
+
+		.booksinfo .inforight {
+			float: right;
+			width: 640px;
+		}
+
+		.inforight .righttop {
+
+			border-top: 1px dashed #ccc;
+
+			border-bottom: 1px dashed #ccc;
+
+			overflow: hidden;
+			zoom: 1;
+
+			padding: 7px 0;
+
+			margin: 0 0 10px 0;
+
+		}
+
+		.inforight .righttop .img {
+			float: right;
+			margin-left: -50px;
+		}
+
+		.inforight .righttop ul {
+			float: left;
+			width: 520px;
+		}
+
+		.inforight .righttop li {
+
+			float: left;
+
+			padding-right: 10px;
+
+			width: 250px;
+
+		}
+
+		.inforight .infotip {}
+
+		.inforight .infotip .text {
+
+			margin: 10px 0 15px 0;
+
+			height: 90px;
+
+			overflow: hidden;
+
+		}
+
+		.inforight .righttop {
+
+			border-top: 1px dashed #ccc;
+
+			border-bottom: 1px dashed #ccc;
+
+			overflow: hidden;
+			zoom: 1;
+
+			padding: 7px 0;
+
+			margin: 0 0 10px 0;
+
+		}
+
+		ol,
+		ul {
+
+			list-style: none;
+
+			vertical-align: bottom
+		}

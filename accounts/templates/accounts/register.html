@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}注册页面{% endblock %}
+{% block content %}
+    {% load static %}
+    <div class="tpt-login  tpt-regist">
+        <h3 class="page-header">注册页面</h3>
+
+        <form action="{% url 'accounts:register' %}" method="post" class="register_form">
+            {{ user_form.as_p }}
+            {% csrf_token %}
+
+            <p class="center_p">
+                <button class="register_btn">注册</button>
+            </p>
+
+
+        </form>
+
+        <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+    </div>
+{% endblock %}

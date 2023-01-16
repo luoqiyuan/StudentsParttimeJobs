@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}注册成功{% endblock %}
+{% block content %}
+
+<h1>{{request.user}}注册成功啦</h1>
+<p>你可以登录 <a href="{% url 'accounts:login'%}">登录</a></p>
+{% endblock %}

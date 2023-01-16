@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}登录页面{% endblock %}
+
+{% load static %}
+{% block content %}
+
+    <div class="tpt-login form_box">
+        <h2 class="page-header">用户登录</h2>
+        {% if message %}
+            <div class="alert alert-danger alert-dismissible ">
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <strong></strong> {{ message }}。
+            </div>
+
+        {% endif %}
+        <form method="post" action="{% url 'accounts:login' %}" class="login_form">
+            {{ form.as_p }}
+            {% csrf_token %}
+            <button class="login_btn">立即登录</button>
+        </form>
+    </div>
+    <style>
+
+
+    </style>
+
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+{% endblock %}

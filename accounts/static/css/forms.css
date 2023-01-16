@@ -1,0 +1,63 @@
+
+.register_form {
+
+    text-align: right;
+    margin-right: 50px;
+    padding-right: 20px;
+    height: auto;
+    width: auto;
+    /*border-bottom: #00cdac 2px solid;*/
+}
+
+.login_form, .register_form {
+    padding-top: 40px;
+    /*background-color: #00cdac;*/
+}
+
+.register_form p {
+    margin-right: 20px;
+    margin-top: 20px;
+
+}
+
+.register_form p:nth-child(1) {
+    margin-top: 20px;
+}
+
+.center_p {
+    text-align: center;
+    margin-right: 0;
+}
+
+label {
+    margin-left: 0px;
+    /* padding: 12px 12px 12px 0; */
+    display: inline-block;
+    text-align: left;
+}
+
+body {
+    background-image: url("../images/login_bg1.jpg");
+    height: 960px;
+}
+
+/*登录用户类型单选框*/
+input[type="radio"] {
+    display: inline;
+    margin-bottom: 0;
+}
+
+#id_user_type {
+    padding: 0;
+    text-align: left;
+    display: inline;
+
+}
+
+#id_user_type div {
+    display: inline;
+}
+
+#id_user_type p label {
+    text-align: left;
+}

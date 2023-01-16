@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{context.username}}管理界面{% endblock %}
+
+{% block content %}
+
+{% block left %}
+
+<div class="col-md-2  container">
+
+	<div class=" align-items-center d-flex  flex-column left_colum" style="height: 100%;">
+
+		<div class="flex-fill align-self-center">
+			
+			<h2 class="left ">注册管理</h2>
+			<a class="dropdown-item" href="{% url 'accounts:reader_information' %}">信息变更</a>
+			<a href="{% url 'accounts:change_password' %}">修改密码</a>
+			<a href="{% url 'accounts:logout' %}">退出系统</a>
+			
+		</div>
+
+		<div class="flex-fill">
+			<h2 class="left">我的借阅</h2>
+			<a href="{% url 'accounts:borrow_record' %}">现借文献</a>
+			<a href="{% url 'accounts:borrow_record_history' %}">借阅历史</a>
+			<a href="{% url 'accounts:borrow_record' %}">借阅权限</a>
+			<a href="{% url 'cart:cart_detail' %}">我的购物车</a>
+			<a href="{% url 'accounts:collect_book_list' %}">我的收藏</a>
+			
+		
+		</div>
+
+
+	</div>
+
+</div>
+
+{% endblock %}
+
+<div class="right col-md-9 " >
+	{% block right %}
+	{% endblock %}
+</div>
+
+
+{% endblock %}

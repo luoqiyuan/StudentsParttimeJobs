@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}登录页面{% endblock %}
+{% block content %}
+<h1>重新登录</h1>
+<meta http-equiv="refresh" content="3;url={% url 'accounts:login' %}">
+<p>请按照表单填写</p>
+    退出成功！三秒后自动跳转登录界面！
+<a href="{% url 'accounts:login' %}">重新登录</a>
+{% endblock %}
