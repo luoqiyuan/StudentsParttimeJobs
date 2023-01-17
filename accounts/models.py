@@ -26,7 +26,6 @@ class UserInfo(AbstractUser):
 class Resume(models.Model):
     username = models.ForeignKey(UserInfo, on_delete=models.CASCADE, related_name='学生姓名')
     university = models.CharField(blank=True, max_length=200, verbose_name='在读院校')
-    education = models.CharField(max_length=25, blank=False, verbose_name='学历')
 
     education_major = models.CharField(max_length=250, blank=False, verbose_name='专业')
     current_location = models.CharField(max_length=250, blank=True, verbose_name='现居住地')
