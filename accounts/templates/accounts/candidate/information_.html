@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}用户详情{% endblock %}
+</title>
+
+
+
+{% block content %}
+{% include "left-column.html" %}
+<div class="col-md-10 ">
+    <div class=" form_box" style="height: 604px; margin-top: 50px;">
+
+        <form action="" method="post" class="form">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-3">
+                    <label>用户名</label>
+                </div>
+                <div class="col">
+                    <input type="text" name="username" placeholder="用户名" value="{{user.username}}" class="label-info"
+                         required  disabled>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-3">
+                    <label>邮箱</label>
+                </div>
+                <div class="col">
+                    <input type="text" name="email" placeholder="邮箱" value="{{user.email}}" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <label>手机号码</label>
+                </div>
+                <div class="col">
+                    <input type="text" name="phone" placeholder="手机号码" value="{{user.phone}}" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3">
+                    <label>地址</label>
+                </div>
+                <div class="col">
+                    <textarea name="addr" id="addr" cols="30" rows="5">{{user.contact}}</textarea>
+                </div>
+
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}"></input>
+
+            <button class="save_btn">保存</button>
+
+        </form>
+
+    </div>
+</div>
+<script>
+	$("body > div.body > div.lefts > nav > ul > li:nth-child(2)").removeClass("active");
+	$("body > div.body > div.lefts > nav > ul > li:nth-child(1)").addClass("active");
+    body.style.background = "none";
+</script>
+
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
+{% endblock %}

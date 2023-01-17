@@ -12,7 +12,9 @@ urlpatterns = [
     path('logout/', views.user_logout, name='logout'),
     #
 
-    path('candidate/', views.candidate, name='candidate'),
+    path('candidate/<int:id>/', views.CandidateDetail.as_view(), name='candidate'),
+    path('resume_list/', views.ResumeList.as_view(), name='resume_list'),
+    path('resume_detail/<int:pk>', views.resume_detail, name='resume_detail'),
     # path('booklist/', views.BookListView.as_view(), name='book_list'),
     # path('index/', views.BookListView.as_view(), name='index'),
     # # 默认

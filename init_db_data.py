@@ -5,11 +5,10 @@ import random
 
 import django
 
-from accounts.models import UserInfo, Resume
-
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'StudentsParttimeJobs.settings')
 
 django.setup()
+from accounts.models import UserInfo, Resume
 
 from faker import Factory, Faker
 
@@ -34,9 +33,28 @@ def init_candidate_data(amount=50):
                                                 user_type='Candidate',
                                                 photo=f'{i}.jpg', contact=contact)
         new_resume = Resume.objects.create(username=new_user, university=university, education=education,
-                                           education_major=education_major, detail=paragraphs)
+                                           education_major=education_major, detail=paragraphs,
+                                           current_location=fk.city())
         print(new_user, new_resume)
 
 
+def init_resume_data(amount=50):
+    user_qs = UserInfo.objects.filter(id=2, user_type='Candidate').first()
+    print(user_qs.username)
+    for i in range(0, amount):
+        fk = Faker(locale="zh-CN")
+        contact = fk.address()
+        education_major = fk.job()
+        university = fk.city() + '大学'
+        education = random.choice(['大专', '本科', '硕士', '博士'])
+        paragraphs = fk.paragraphs()
+        new_resume = Resume.objects.create(username=user_qs, university=university, education=education,
+                                           education_major=education_major, detail=paragraphs, current_location=contact)
+
+        print(new_resume)
+
+
 if __name__ == '__main__':
-    init_candidate_data()
+    # init_candidate_data()
+    # init_candidate_data(50)
+    init_resume_data(50)

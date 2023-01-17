@@ -7,61 +7,41 @@
 
 
 {% block content %}
-{% include "left-column.html" %}
-<div class="col-md-10 ">
-    <div class=" form_box" style="height: 604px; margin-top: 50px;">
+    {% include "left-column.html" %}
+    <div class="col-md-10 ">
 
-        <form action="" method="post" class="form">
-            {% csrf_token %}
-            <div class="row">
-                <div class="col-3">
-                    <label>用户名</label>
-                </div>
-                <div class="col">
-                    <input type="text" name="username" placeholder="用户名" value="{{reader.username}}" class="label-info"
-                         required  disabled>
+        <article style="border-radius: 2%;">
 
-                </div>
-            </div>
+            <!-- 模块间 用hr隔开-->
+            <section class="bio">
+                <h1 style="background-color: coral">{{ user.name }}</h1>
 
-            <div class="row">
-                <div class="col-3">
-                    <label>邮箱</label>
-                </div>
-                <div class="col">
-                    <input type="text" name="email" placeholder="邮箱" value="{{reader.email}}" required>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-3">
-                    <label>手机号码</label>
-                </div>
-                <div class="col">
-                    <input type="text" name="phone" placeholder="手机号码" value="{{reader.phone}}" required>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-3">
-                    <label>地址</label>
-                </div>
-                <div class="col">
-                    <textarea name="addr" id="addr" cols="30" rows="5">{{reader.addr}}</textarea>
-                </div>
+                <img src="/media/user_img/{{ user.id }}.jpg" width="150" height="200" style="z-index: 100"/>
+                <p>男| 20岁 | 学生 | 地址 ：上海</p>
+                <p>手机：{{user.photo}} | 微信：18640941111 | 邮箱：186409@qq.com</p><strong></strong>
+            </section>
+            <hr/>
+            <section>
 
-            </div>
+                <h3>联系方式</h3>
 
-            <input type="hidden" name="next" value="{{ next }}"></input>
+                <p>
 
-            <button class="save_btn">保存</button>
+                    <strong></strong>{{ user.contact }}
+                </p>
+            </section>
+            <hr/>
 
-        </form>
-
+        </article>
     </div>
-</div>
-<script>
-	$("body > div.body > div.lefts > nav > ul > li:nth-child(2)").removeClass("active");
-	$("body > div.body > div.lefts > nav > ul > li:nth-child(1)").addClass("active");
-    body.style.background = "none";
-</script>
+    </div>
+{#    <script>#}
+{#        $("body > div.body > div.lefts > nav > ul > li:nth-child(2)").removeClass("active");#}
+{#        $("body > div.body > div.lefts > nav > ul > li:nth-child(1)").addClass("active");#}
+{#        body.style.background = "none";#}
+{#    </script>#}
 
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
 {% endblock %}

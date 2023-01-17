@@ -22,16 +22,18 @@ class UserInfo(AbstractUser):
 
     )
 
+    class Meta:
+        ordering = ['id']
+
 
 class Resume(models.Model):
     username = models.ForeignKey(UserInfo, on_delete=models.CASCADE, related_name='学生姓名')
     university = models.CharField(blank=True, max_length=200, verbose_name='在读院校')
-
+    education = models.CharField(max_length=250, blank=False, verbose_name='学历')
     education_major = models.CharField(max_length=250, blank=False, verbose_name='专业')
     current_location = models.CharField(max_length=250, blank=True, verbose_name='现居住地')
     image = models.ImageField(upload_to='candidate/%Y/%m/%d', blank=True, verbose_name='图片')
     detail = models.TextField(verbose_name='工作经历/能力简述', blank=True)
     is_active = models.BooleanField(default=True)
-
 
 # class
