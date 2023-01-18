@@ -95,22 +95,37 @@ class ResumeList(ListView):
 
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-
+    paginate_by = 5  # 每页记录个数
+    context_object_name = 'resume_list'
+    ordering = ("uid",)  # 排序字段列表
     def get_queryset(self):
         user_id = self.request.user.id
         print(user_id, 'd2')
-        u_qs = UserInfo.objects.filter(id=user_id)
-        r_qs = Resume.objects.filter(username=u_qs.username)
-        print(qs)
-        return qs
+        u_qs = UserInfo.objects.filter(id=user_id).first()
+        print(u_qs)
+        r_qs = Resume.objects.filter(user_id=u_qs).all()
+        print(r_qs)
+        # return r_qs
+        return r_qs
 
     def get_context_data(self, **kwargs):
         return super(ResumeList, self).get_context_data(**kwargs)
 
+class ResumeDetail(DetailView):
+    model = Resume
+    template_name = "accounts/candidate/resume_detail.html"
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
 
-def resume_list(request):
-    return render(request, 'accounts/candidate/resume_list.html')
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        return context
 
 
-def resume_detail(request):
-    return render(request, 'accounts/candidate/resume_detail.html')
+# def resume_list(request):
+#     return render(request, 'accounts/candidate/resume_list.html')
+#
+#
+# def resume_detail(request):
+#     return render(request, 'accounts/candidate/resume_detail.html')

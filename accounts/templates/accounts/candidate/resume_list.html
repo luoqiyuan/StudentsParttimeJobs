@@ -13,7 +13,7 @@
     <!-- list -->
     <div class="col-md-9 ">
 
-        ddddd
+
         <div class="providerTable table-hover table-bordereds bg-info-op"
              style="position: relative;top: 40px;width:100%;">
 
@@ -22,9 +22,10 @@
                 <div class="shows row">
                     <div class="imgs col-2">
                         <a href="{% url 'accounts:resume_detail' resume.id %}">
-                            {{ resume }}fffffffffffffff
-                        <img src="/media/resume_img/{{ resume.cover }}" alt="{{ resume.title }}" style="width: 110px"
-                             height="160px"></a>
+
+                            <img src="/media/user_img/{{ resume.user.id }}.jpg"  alt=""
+                                 style="width: 110px"
+                                 height="160px"></a>
                         {#                        <img class="img" src="{% static 'images/resume-default-small.gif' %}" alt=" resume-default-small"/>#}
                     </div>
                     <div class="col-10">
@@ -32,8 +33,11 @@
 
 
                             <p style="color: rgb(23, 141, 208);">
-                                <a href="{% url 'accounts:resume_detail' resume.id %}">{{ resume.resume_name }}</a>&ensp;作者:
-                                <a href="">{{ resume.author }}</a>&ensp;id: {{ resume.id }}
+                                <a href="{% url 'accounts:resume_detail' resume.id %}">{{ resume.user }}</a>&ensp;姓名:
+                                <a href="">{{ resume.username }}</a>&ensp;id: {{ resume.id }}
+                                在读院校 :{{ resume.university }} 学历:{{ resume.education }}
+                                {{ resume.user.phone }}
+
 
                             </p>
                             <div class=" media_scretch text-justify" style="font-size: 13px;text-overflow: ellipsis;
@@ -47,9 +51,9 @@
 
                         </div>
                         <p class="btn_set">
-                            <button>详情</button>
-                            <button class="collect">收藏</button>
-                            <button onclick="rest_resume({{ resume.resume_rest }})">借阅</button>
+                            <button></button>
+                            <button class="collect"></button>
+                            <button onclick="rest_resume({{ resume.resume_rest }})"></button>
                         </p>
                     </div>
                 </div>
