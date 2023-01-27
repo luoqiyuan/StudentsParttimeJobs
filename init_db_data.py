@@ -48,7 +48,7 @@ def init_resume_data(amount=50):
         university = fk.city() + '大学'
         education = random.choice(['大专', '本科', '硕士', '博士'])
         paragraphs = fk.paragraphs()
-        new_resume = Resume.objects.create(username=user_qs, university=university, education=education,
+        new_resume = Resume.objects.create(user=user_qs, university=university, education=education,
                                            education_major=education_major, detail=paragraphs, current_location=contact)
 
         print(new_resume)

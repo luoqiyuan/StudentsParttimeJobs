@@ -37,7 +37,8 @@ label {
 }
 
 body {
-    background-image: url("../images/login_bg1.jpg");
+    background-image: url("../images/login_bg1.png") ;
+    background-size: cover;
     height: 960px;
 }
 
