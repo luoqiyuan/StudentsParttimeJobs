@@ -1,6 +1,6 @@
 from django import forms
 
-from accounts.models import UserInfo
+from accounts.models import UserInfo, Resume
 
 
 # from library.models import Reader
@@ -19,7 +19,8 @@ from accounts.models import UserInfo
 
 class LoginForm(forms.Form):
     username = forms.CharField(min_length=4, label="姓名",
-                               error_messages={"required": "该字段不能为空!"})
+                               error_messages={"required": "该字段不能为空!"},
+                               widget=forms.TextInput(attrs={'class': 'special'}))
     password = forms.CharField(widget=forms.PasswordInput(), label="密码")
     #     gender = forms.fields.ChoiceField(
     #     choices=((1, "男"), (2, "女"), (3, "保密")),
@@ -30,8 +31,20 @@ class LoginForm(forms.Form):
 
     user_type = forms.ChoiceField(widget=forms.RadioSelect(), label='用户类型',
                                   choices=(('Candidate', '求职者'), ('Employer', '企业'), ('Manage', '管理员')),
+                                  initial='Candidate',
 
                                   )
+    widgets = {
+        'username': forms.TextInput(attrs={'class': 'ssss'}),
+    }
+
+    # def __init__(self, *args, **kwargs):
+    #     super().__init__(*args, **kwargs)
+    #
+    #     for name, field in self.fields.items():
+    #         field.widget.attrs = {'placeholder': field.label}
+    #         if name == 'user_type':
+    #             field.widget.attrs = {'selected': "selected"}
 
 
 class UserRegistrationForm(forms.ModelForm):
@@ -51,7 +64,7 @@ class UserRegistrationForm(forms.ModelForm):
 
     class Meta:
         model = UserInfo
-        fields = ('username', 'email', 'phone','user_type')
+        fields = ('username', 'email', 'phone', 'user_type')
 
     def clean_password2(self):
         cd = self.cleaned_data
@@ -59,12 +72,20 @@ class UserRegistrationForm(forms.ModelForm):
             raise forms.ValidationError('两次密码不一致！')
         return cd['password2']
 
-# class InfoEditForm(forms.Form):
-#     username = forms.CharField(label='姓名')
-#     telephone = forms.CharField(label='电话')
-#     email = forms.EmailField(label='邮箱')
-#     addr = forms.CharField(label='地址')
-#
+
+class CreateResumeForm(forms.ModelForm):
+    form_event = forms.CharField()
+
+    class Meta:
+        model = Resume
+        fields = "__all__"
+
+
+class UpdateCandidateForm(forms.ModelForm):
+    class Meta:
+        model = UserInfo
+        fields = ['photo', 'phone', 'email', 'contact']
+
 #
 # class SearchForm(forms.Form):
 #     book_name = forms.CharField(label='书籍名称')

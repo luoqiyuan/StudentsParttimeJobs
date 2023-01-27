@@ -1,154 +1,228 @@
-*{
-			box-sizing: border-box;/* 将所有的box-sizing换成border-box */
-		}
-		body {
-			background: #eee;
-			margin: 30px 0;
-		}
-		article {
-			width: 21cm;
-			min-height: 29.7cm;/* A4纸的大小 */
-			background: white;
-			margin: 0 auto;/* 左右居中 */
-			overflow: auto;/* 如果内容被修剪，则浏览器会显示滚动条，以便查看其余内容 */
-			padding: 1em;/* 内边距 */
-		}
+* {
+    box-sizing: border-box; /* 将所有的box-sizing换成border-box */
+}
 
-body{}
-		article{padding-top: 20px;}
-		p{margin: .3em 0;}/* p的行间距 */
-		h1{font-size: 25px;
-		margin-top: 0;}
-		ol,ul{list-style: none;}/* 不要ol和ul之前的数字，因为它会影响到后面的宽度*/
-		h3,h4,h5,h6{margin: 0;}
-		h4,h5,h6{font-weight: normal;}/* 取消这几个标题的加粗 */
-		.bio{position: relative;}
-			.bio img{
-				position: absolute;/* 让图片顶上去和文字保持水平 */
-				top:0;
-				right: 0;
-			}
-		ul{
-			margin: 0;
-			padding: 0;/* 使ul标签和li标签文字能够对齐 */
-			
+body {
+    background: #eee;
+    margin: 30px 0;
+}
 
-.work{}
-		.work>h2{}/* >选择器 */
-		.work>ol{
-			list-style-position: inside;
-			margin-top: 0;
-			padding: 0;}
-		.work>ol>li{margin: 12px 0;}
-		.work header{
-			display: flex;
-			color: #666;
-			margin-bottom: 12px;
-		}
-		.work header>h3{
-			font-size: 18px;
-			color: #333;
-		}
-		.work header>h4{
-			margin-left: 1em;
-			font-size: 18px;
-		}
-		.work header>span{
-			font-size: 18px;
-			margin-left: auto;
-		}
-		.work li{color: #666;}
-		.work strong{color: #F60;}/* strong标签里的字的颜色 */
-		
+article {
+    width: 21cm;
+    min-height: 29.7cm; /* A4纸的大小 */
+    background: white;
+    margin: 0 auto; /* 左右居中 */
+    overflow: auto; /* 如果内容被修剪，则浏览器会显示滚动条，以便查看其余内容 */
+    padding: 1em; /* 内边距 */
+}
 
-	.projects{}
-		.projects p{color: #666;}/* p段字体的颜色 */
-		.projects strong{color: #f60;}
-		.projects > ol{
-			list-style-position: inside;
-			margin-top: 0;/* 使li标签和ol标签的文字能够对齐 */
-			padding: 0;
-		}
-		.projects >ol >li{
-			margin-bottom: 24px;/* ol标签和li标签之前的间距 */
-		}
-		.projects > ol > li > header{
-			display: flex;/* 把链接和文案分开 */
-			justify-content: space-between;
-		}
-		.projects > ol > li h3{
-			display: inline-block;
-			color: #333;
-	
-		.major{
-			
-		}
-		.major > ol{
-			list-style-position: inside;
-			margin-top: 0;
-			padding: 0;
-		}
-		.major > ol > li > header{
-			display: flex;
-			justify-content: space-between;
-		}
-		.major > ol > li h2{
-			display: inline-block;
-		}
-		.major h4{
-			font-weight: normal;
-			color: #666;
-			}
-		.major strong{color: #f60;}
-		.tupian img{
-			
-			position: relative;
-			bottom: 5px;
-			left: 500px;
-		}
-		.major >.wrapper{
-			display: flex;
-			justify-content: space-between;/* 使两个盒子并列分布 */
-		}
-		.major >.wrapper:first-child{
-			margin-right: 24px;/* 两个盒子之间的间距，first-child是第一个元素，因为我们不确定哪个盒子是第一个 */
-		}
-		.major >.wrapper>#tupian{
-			margin-bottom: 18px;
-		}
-		.major >.wrapper>ul>li{
-			line-height: 1.5;
-			margin-bottom: 8px;
+body {
+}
 
-		.huojiang{
-			
-		}/* 基本和上面都是一样的 */
-		.huojiang > ol{
-			list-style-position: inside;
-			margin-top: 0;
-			padding: 0;
-		}
-		.huojiang > ol > li > header{
-			display: flex;
-			justify-content: space-between;
-		}
-		.huojiang > ol > li h2{
-			display: inline-block;
-		}
-		.huojiang h4{
-			font-weight: normal;
-			color: #666;
-			}
-		.huojiang strong{color: #f60;}
-		
-/* body{
-	    /* height: 200px; */
-	
-	    background: -webkit-linear-gradient(red, blue); /* Safari 5.1 - 6.0 */
-	
-	    background: -o-linear-gradient(red, blue); /* Opera 11.1 - 12.0 */
-	
-	    background: -moz-linear-gradient(red, blue); /* Firefox 3.6 - 15 */
-	
-	    background: linear-gradient(red, blue); /* 标准的语法（必须放在最后） */
-} */
+article {
+    padding-top: 20px;
+}
+
+p {
+    margin: .3em 0;
+}
+
+/* p的行间距 */
+h1 {
+    font-size: 25px;
+    margin-top: 0;
+}
+
+ol, ul {
+    list-style: none;
+}
+
+/* 不要ol和ul之前的数字，因为它会影响到后面的宽度*/
+h3, h4, h5, h6 {
+    margin: 0;
+}
+
+h4, h5, h6 {
+    font-weight: normal;
+}
+
+/* 取消这几个标题的加粗 */
+.bio {
+    position: relative;
+}
+
+.bio img {
+    position: absolute; /* 让图片顶上去和文字保持水平 */
+    top: 0;
+    right: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+/* 使ul标签和li标签文字能够对齐 */
+
+
+.work {
+}
+
+.work > h2 {
+}
+
+/* >选择器 */
+.work > ol {
+    list-style-position: inside;
+    margin-top: 0;
+    padding: 0;
+}
+
+.work > ol > li {
+    margin: 12px 0;
+}
+
+.work header {
+    display: flex;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.work header > h3 {
+    font-size: 18px;
+    color: #333;
+}
+
+.work header > h4 {
+    margin-left: 1em;
+    font-size: 18px;
+}
+
+.work header > span {
+    font-size: 18px;
+    margin-left: auto;
+}
+
+.work li {
+    color: #666;
+}
+
+.work strong {
+    color: #F60;
+}
+
+/* strong标签里的字的颜色 */
+
+
+.projects {
+}
+
+.projects p {
+    color: #666;
+}
+
+/* p段字体的颜色 */
+.projects strong {
+    color: #f60;
+}
+
+.projects > ol {
+    list-style-position: inside;
+    margin-top: 0; /* 使li标签和ol标签的文字能够对齐 */
+    padding: 0;
+}
+
+.projects > ol > li {
+    margin-bottom: 24px; /* ol标签和li标签之前的间距 */
+}
+
+.projects > ol > li > header {
+    display: flex; /* 把链接和文案分开 */
+    justify-content: space-between;
+}
+
+.projects > ol > li h3 {
+    display: inline-block;
+    color: #333;
+}
+.major {
+
+}
+
+.major > ol {
+    list-style-position: inside;
+    margin-top: 0;
+    padding: 0;
+}
+
+.major > ol > li > header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.major > ol > li h2 {
+    display: inline-block;
+}
+
+.major h4 {
+    font-weight: normal;
+    color: #666;
+}
+
+.major strong {
+    color: #f60;
+}
+
+.tupian img {
+
+    position: relative;
+    bottom: 5px;
+    left: 500px;
+}
+
+.major > .wrapper {
+    display: flex;
+    justify-content: space-between; /* 使两个盒子并列分布 */
+}
+
+.major > .wrapper:first-child {
+    margin-right: 24px; /* 两个盒子之间的间距，first-child是第一个元素，因为我们不确定哪个盒子是第一个 */
+}
+
+.major > .wrapper > #tupian {
+    margin-bottom: 18px;
+}
+
+.major > .wrapper > ul > li {
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.huojiang {
+
+}
+
+/* 基本和上面都是一样的 */
+.huojiang > ol {
+    list-style-position: inside;
+    margin-top: 0;
+    padding: 0;
+}
+
+.huojiang > ol > li > header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.huojiang > ol > li h2 {
+    display: inline-block;
+}
+
+.huojiang h4 {
+    font-weight: normal;
+    color: #666;
+}
+
+.huojiang strong {
+    color: #f60;
+}
+

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}{{ context.username }}{{ show }}管理界面{% endblock %}
+</title>
+
+
+
+{% block content %}
+
+    {#    {% include "left-column.html" %}#}
+
+    <!-- list -->
+    <div class="col-md-3">
+        <div class="notification-top-bar-container">
+            <div class="notification-top-bar"><p></p></div>
+        </div>
+        ...
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+        <script src="{% static 'django_top_notify/js/notification-top-bar.js' %}"></script>
+        <script>
+            $(function () {
+                const url = "{% url 'django_top_notify:latest_system_notification' %}";
+                get_latest_system_notification(url);
+            })
+        </script>
+    </div>
+    <div class="col-md-9 ">
+
+        <div id="demo" class="carousel slide" data-bs-ride="carousel">
+
+            <!-- 指示符 -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+            </div>
+
+            <!-- 轮播图片 -->
+            <div class="carousel-inner">
+                {% for resume in object_list %}
+                    {% if forloop.counter == 1 %}
+                        <div class="carousel-item active">
+                            {{ resume.username }}
+                            <img src="https://static.runoob.com/images/mix/img_fjords_wide.jpg" class="d-block"
+                                 style="width:100%" alt="{{ forloop.counter }}">
+                        </div>
+                    {% else %}
+                        <div class="carousel-item ">
+                            {{ resume.username }}
+                            <img src="https://static.runoob.com/images/mix/img_fjords_wide.jpg" class="d-block"
+                                 style="width:100%" alt="{{ forloop.counter }}">
+                        </div>
+                    {% endif %}
+
+
+
+                {% endfor %}
+            </div>
+            <!-- 左右切换按钮 -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <div class="providerTable table-hover table-bordereds bg-info-op"
+             style="position: relative;top: 40px;width:100%;">
+
+
+        </div>
+    </div>
+
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+{% endblock %}

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from accounts import views
 
 app_name = 'accounts'
 # routers = routers.DefaultRouter()
@@ -13,21 +13,33 @@ urlpatterns = [
     #
 
     path('candidate/<int:id>/', views.CandidateDetail.as_view(), name='candidate'),
+    path('update_candidate/<int:id>/', views.UpdateCandidate.as_view(), name='update_candidate'),
+
     path('resume_list/', views.ResumeList.as_view(), name='resume_list'),
-    path('resume_detail/<int:pk>', views.resume_detail, name='resume_detail'),
+    path('resume_detail/<int:id>', views.ResumeDetail.as_view(), name='resume_detail'),
+    path('create_resume/', views.CreateResume.as_view(), name='create_resume'),
+
+    path('employer/<int:id>/', views.EmployerDetail.as_view(), name='employer'),
+    path('job_list/', views.JobList.as_view(), name='job_list'),
+    path('job_detail/<int:id>', views.JobDetail.as_view(), name='job_detail'),
+
+    # path('manager/<int:id>/', views.MangerDetail.as_view(), name='manager'),
+
+    # path('job_list/', views.JobList.as_view(), name='job_list'),
+    # path('job_detail/<int:id>', views.JobDetail.as_view(), name='job_detail'),
     # path('booklist/', views.BookListView.as_view(), name='book_list'),
     # path('index/', views.BookListView.as_view(), name='index'),
     # # 默认
     # path('show/', views.show, name='show'),
-    # # path('', views.BookView.as_view(), name='book_view'),
+    path('', views.Index.as_view(), name='index'),
     # path("<int:ISBN>/", views.BookDetailView.as_view(), name='book_detail'),
     # path('reader/<int:id>', views.ReaderDetailView.as_view(), name='reader_detail')
     # path('', views.BookView.as_view({'get': 'list', 'post': 'create', }), name='book_view'),
-    # path("<pk>/", views.BookView.as_view({
+    # path("<id>/", views.BookView.as_view({
     #     'get': 'retrieve', 'put': 'update', 'delete': 'destroy'
     # }), name='book_detail'),
 
-    # re_path('(?P<pk>\d+)', views.BookDetailView.as_view(), name='book_detail'),
+    # re_path('(?P<id>\d+)', views.BookDetailView.as_view(), name='book_detail'),
 
     # path('about/', views.about'), name='about'),
     # path('show/', views.Show.as_view(), name='show'),

@@ -11,6 +11,17 @@ def custom_path(instance, filename):
 
 
 class UserInfo(AbstractUser):
+    #  个人信息
+    nickname = models.CharField(max_length=50, default='', verbose_name='中文名', blank=True)
+    sex = models.CharField(
+        choices=(('M', '男',), ('F', '女'),),
+        verbose_name='性别', default='M', max_length=256)
+
+    # 企业信息
+    company = models.CharField(max_length=50, default='', verbose_name='公司名称', blank=True, null=True)
+    city = models.CharField(max_length=50, default='', verbose_name='所在城市', blank=True, null=True)
+
+    # 通用信息
     phone = models.IntegerField(unique=True, verbose_name='电话', null=True, blank=True)
     photo = models.ImageField(blank=True, upload_to=custom_path, verbose_name='照片', null=True)
     contact = models.CharField(max_length=50, default='', verbose_name='联系方式', blank=True)
@@ -22,8 +33,16 @@ class UserInfo(AbstractUser):
 
     )
 
-    class Meta:
-        ordering = ['id']
+
+class Meta:
+    ordering = ['id']
+
+
+# def save(self, **kwargs):
+#     user = super(UserInfo, self)
+#     user.set_password(self.password)
+#     user.save()
+#     return user
 
 
 class Resume(models.Model):
@@ -36,4 +55,15 @@ class Resume(models.Model):
     detail = models.TextField(verbose_name='工作经历/能力简述', blank=True)
     is_active = models.BooleanField(default=True)
 
-# class
+
+class Job(models.Model):
+    employer = models.ForeignKey(UserInfo, on_delete=models.CASCADE, related_name='企业名称', blank=True, null=True)
+    title = models.CharField(max_length=250, blank=True, verbose_name='招聘标题')
+    content = models.CharField(max_length=250, blank=True, verbose_name='工作内容')
+    salary = models.CharField(max_length=250, blank=True, verbose_name='薪资')
+    requirement = models.CharField(max_length=250, blank=True, verbose_name='岗位要求')
+# 武汉盛青靖达信息咨询有限公司  公司性质  公司规模 公司地址 企业邮箱 公司官网 招聘职位 关键字 职位描述 工作内容 岗位要求
+
+# 公告栏
+
+# 私信
