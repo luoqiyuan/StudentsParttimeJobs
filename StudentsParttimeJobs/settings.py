@@ -33,14 +33,14 @@ STATIC_URL = '/static/'
 
 INSTALLED_APPS = [
 
-    'simpleui',
+    # 'simpleui',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "django_top_notify",
+    # "django_top_notify",
     'accounts',
 ]
 

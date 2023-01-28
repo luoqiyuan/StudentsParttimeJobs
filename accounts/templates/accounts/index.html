@@ -11,20 +11,8 @@
     {#    {% include "left-column.html" %}#}
 
     <!-- list -->
-    <div class="col-md-3">
-        <div class="notification-top-bar-container">
-            <div class="notification-top-bar"><p></p></div>
-        </div>
-        ...
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-        <script src="{% static 'django_top_notify/js/notification-top-bar.js' %}"></script>
-        <script>
-            $(function () {
-                const url = "{% url 'django_top_notify:latest_system_notification' %}";
-                get_latest_system_notification(url);
-            })
-        </script>
-    </div>
+
+
     <div class="col-md-9 ">
 
         <div id="demo" class="carousel slide" data-bs-ride="carousel">

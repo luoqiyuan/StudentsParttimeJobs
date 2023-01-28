@@ -11,6 +11,10 @@ urlpatterns = [
     path('login/', views.user_login, name='login'),
     path('logout/', views.user_logout, name='logout'),
     #
+    path('info_index/<int:pk>/', views.info_index, name='info_index'),
+
+    #
+    path('change_password/', views.change_password, name='change_password'),
 
     path('candidate/<int:id>/', views.CandidateDetail.as_view(), name='candidate'),
     path('update_candidate/<int:id>/', views.UpdateCandidate.as_view(), name='update_candidate'),

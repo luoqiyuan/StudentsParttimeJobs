@@ -63,10 +63,18 @@
                         {% endif %}
 
                         </li>
-                        <li><a class="dropdown-item" href="{% url 'accounts:candidate' request.user.id %}">我的信息</a>
+                        <li>
+                            {% if request.user.is_authenticated %}
+
+                            <a class="dropdown-item" href="{% url 'accounts:info_index' request.user.id %}">我的信息</a>
+                            {% endif %}
                         </li>
                         <li>
-                        <li><a class="dropdown-item" href="{#% url 'accounts:change_password' %#}">修改密码</a></li>
+                        <li>
+                         {% if request.user.is_authenticated %}
+                            <a class="dropdown-item" href="{% url 'accounts:change_password' %}">修改密码</a>
+                         {% endif %}
+                    </li>
                         <li>
 
                             <hr class="dropdown-divider">

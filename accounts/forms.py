@@ -86,19 +86,23 @@ class UpdateCandidateForm(forms.ModelForm):
         model = UserInfo
         fields = ['photo', 'phone', 'email', 'contact']
 
+
 #
 # class SearchForm(forms.Form):
 #     book_name = forms.CharField(label='书籍名称')
 #     type_id = forms.CharField(label='书籍类型')
 #
 #
-# class ChangePasswordForm(forms.Form):
-#     username = forms.CharField()
-#     old_password = forms.CharField(widget=forms.PasswordInput())
-#     new_password = forms.CharField(widget=forms.PasswordInput())
-#     password2 = forms.CharField(widget=forms.PasswordInput())
-#
-#
+class ChangePasswordForm(forms.Form):
+    # username = forms.CharField()
+    # old_password = forms.CharField(widget=forms.PasswordInput())
+    new_password = forms.CharField(widget=forms.PasswordInput(),label='输入新的密码')
+    password2 = forms.CharField(widget=forms.PasswordInput(),label='重新输入密码')
+    # if new_password ==password2:
+    #     UserInfo.objects.filter(id=requests.user.id)
+
+
+
 # class BookEditForm(forms.Form):
 #     ISBN = forms.CharField(max_length=20)  # 国际标准书号 主键
 #     book_name = forms.CharField(max_length=20)  # 书名

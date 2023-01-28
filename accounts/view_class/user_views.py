@@ -1,10 +1,8 @@
-from django.contrib.auth import logout, authenticate, login
-from django.http import HttpResponse
-from django.shortcuts import render, redirect
-from django.urls import reverse, reverse_lazy
+from django.core.exceptions import PermissionDenied
+from django.urls import reverse_lazy
 from django.views.generic import DetailView, ListView, UpdateView
 
-from accounts.forms import LoginForm, UserRegistrationForm, UpdateCandidateForm
+from accounts.forms import UpdateCandidateForm
 from accounts.models import UserInfo, Resume, Job
 
 
@@ -52,8 +50,15 @@ class UpdateCandidate(UpdateView):
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
     template_name = "accounts/candidate/update.html"
     form_class = UpdateCandidateForm
+
     # fields = '__all__'
-    print()
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super(UpdateCandidate, self).get_object(*args, **kwargs)
+        print(obj, type(obj))
+        if obj != self.request.user:
+            raise PermissionDenied()  # or Http404
+        return obj
 
     def get_success_url(self):
         return reverse_lazy('accounts:candidate', kwargs={'id': self.kwargs['id']})
