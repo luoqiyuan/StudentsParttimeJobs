@@ -48,7 +48,7 @@ class UpdateCandidate(UpdateView):
     model = UserInfo
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-    template_name = "accounts/candidate/update.html"
+    template_name = "accounts/candidate/../templates/accounts/update.html"
     form_class = UpdateCandidateForm
 
     # fields = '__all__'

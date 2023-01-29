@@ -1,10 +1,14 @@
 from django.contrib.auth import logout, authenticate, login
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
+from django.urls import reverse_lazy
+from django.views import View
+from django.views.generic import DetailView, ListView, UpdateView, CreateView
 
-from accounts.forms import LoginForm, UserRegistrationForm, UpdateCandidateForm, ChangePasswordForm
-from .view_class.resume import *
+from accounts.forms import LoginForm, UserRegistrationForm, UpdateCandidateForm, ChangePasswordForm, UpdateEmployer, \
+    UploadImageForm, CreateResumeForm
+from .models import *
 
 
 # import view_class.user_views
@@ -22,31 +26,21 @@ def user_login(request):
         form = LoginForm(request.POST)
         if form.is_valid():
             cd = form.cleaned_data
+
+            print(cd)
             user = authenticate(request,
                                 username=cd['username'],
                                 password=cd['password'])
-            print(user, cd)
-            if user is None:
 
+            if user is None:
+                print(user)
                 return render(request, 'accounts/login.html', {'form': form, 'message': '用户或密码不正确'})
             else:
 
                 login(request, user)
 
-                print(request.user)
                 if request.user.is_authenticated:
-                    user_type = UserInfo.objects.filter(username=cd['username']).first().user_type
-                    if user_type == 'Candidate':
-
-                        return redirect(reverse("accounts:candidate", args=[request.user.id]))
-                        # return HttpResponse('普通登录成功')
-
-                    elif user_type == 'Employer':
-                        return redirect(reverse("accounts:employer", args=[request.user.id]))
-                    elif user_type == 'Manager':
-                        return HttpResponse('管理员登录成功')
-
-                # return render(request, 'accounts/login.html', {'form': form})
+                    return redirect(reverse('accounts:info_index', args=[request.user.id]))
     else:
         form = LoginForm()
         return render(request, 'accounts/login.html', {'form': form})
@@ -95,28 +89,212 @@ def register(request):
 #     template_name = 'accounts/reset_password.html'
 #     form_class = ChangePasswordForm
 #     success_url = reverse_lazy("accounts:login")
-
-def change_password(request):  # 修改密码
-
+# 重置密码
+def change_password(request):
     if request.method == "GET":  # 此部分是当每次点击侧边导航栏的“修改密码”选项时，显示该界面
         password_form = ChangePasswordForm()
         return render(request, 'accounts/reset_password.html', {'password_form': password_form})
 
     else:  # 此部分是在change_password.html页面中点击保存按钮时完成修改密码的操作
-        result = UserInfo.objects.filter(id=request.user.id).first()
+        qs = UserInfo.objects.filter(id=request.user.id).first()
         password_form = ChangePasswordForm(request.POST)
         if password_form.is_valid():
-            username = request.POST.get("username")
-            newPassword = request.POST.get("new_password")
-            reNewPassword = request.POST.get("password2")  # 以下是先判断输入的旧密码是否正确，并且两次输入的密码是否一致且都不为空
-            if newPassword == reNewPassword:
-                # UserInfo.objects.filter(id=result.id).update(password=newPassword)  # 更新该用户的密码
-                print(password_form.cleaned_data['new_password'], result)
-                result.set_password(request, password_form['new_password'])
-            return redirect(reverse("accounts:index"))
+
+            new_password = password_form.cleaned_data['new_password']
+            password2 = password_form.cleaned_data['password2']
+            if new_password == password2:
+                qs.set_password(new_password)
+                qs.save()
+
+            return redirect(reverse("accounts:login"))
 
 
 #
+class Index(ListView):
+    model = Resume
+
+    template_name = "accounts/index.html"
+
+    slug_field = 'id'
+    slug_url_kwarg = 'id'
+
+    def get_queryset(self):
+        # user_id = self.request.user.id
+
+        # u_qs = UserInfo.objects.filter(id=user_id).first()
+
+        r_qs = Resume.objects.all()[:3]
+
+        # return r_qs
+        print(r_qs)
+        return r_qs
+
+    def get_context_data(self, **kwargs):
+        # 公告栏额外信息
+        # context['info'] = UserProfile.objects.get(username=username)....
+
+        return super(Index, self).get_context_data(**kwargs)
+
+
+class CandidateDetail(DetailView):
+    model = UserInfo
+    template_name = "accounts/candidate/information.html"
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        return context
+
+
+class UpdateCandidateView(UpdateView):
+    model = UserInfo
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    form_class = UpdateCandidateForm
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super(UpdateCandidateView, self).get_object(*args, **kwargs)
+        print(obj, type(obj))
+        if obj != self.request.user:
+            raise PermissionDenied()  # or Http404
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:candidate', kwargs={'id': self.kwargs['id']})
+
+
+class UploadImageView(View):
+    def get(self, request):
+        form = UploadImageView()
+        return render(request, 'accounts/update_img.html', {'form': form})
+
+    def post(self, request):
+        qs = UserInfo.objects.filter(id=request.user.id).first()
+        form = UploadImageForm(data=request.POST, files=request.FILES, instance=request.user)
+        if form.is_valid():
+            print(form.cleaned_data)
+            form.save()
+            return JsonResponse({"status": "success"})
+        else:
+            return JsonResponse({"status": "fail"})
+
+    # qs = UserInfo.objects.filter(id=pk).first()
+
+    class EmployerDetail(DetailView):
+        model = UserInfo
+        template_name = "accounts/employer/information.html"
+        slug_field = 'id'  # 需要查询的字段
+        slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+
+        def get_context_data(self, **kwargs):
+            context = super().get_context_data(**kwargs)
+
+            return context
+
+class UpdateEmployerView(UpdateView):
+    model = UserInfo
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    form_class = UpdateEmployer
+
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        print(obj, type(obj))
+        if obj != self.request.user:
+            raise PermissionDenied()  # or Http404
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:update_employer', kwargs={'id': self.kwargs['id']})
+
+
+class CreateResume(CreateView):
+    form_class = CreateResumeForm
+    model = Resume
+    template_name = 'accounts/candidate/create_resume.html'
+    success_url = reverse_lazy('accounts:resume_list')
+
+
+class ResumeList(ListView):
+    model = Resume
+    template_name = "accounts/candidate/resume_list.html"
+
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+
+    def get_queryset(self):
+        user_id = self.request.user.id
+        print(user_id, 'd2')
+        u_qs = UserInfo.objects.filter(id=user_id).first()
+        print(u_qs)
+        r_qs = Resume.objects.filter(username_id=u_qs).all()
+        print(r_qs)
+        # return r_qs
+        return r_qs
+
+    def get_context_data(self, **kwargs):
+        return super(ResumeList, self).get_context_data(**kwargs)
+
+
+class ResumeDetail(DetailView):
+    model = Resume
+    template_name = "accounts/candidate/resume_detail.html"
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        return context
+
+
+class JobList(ListView):
+    model = Job
+    template_name = "accounts/employer/job_list.html"
+
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+
+    def get_queryset(self):
+        user_id = self.request.user.id
+
+        u_qs = UserInfo.objects.filter(id=user_id).first()
+
+        r_qs = Resume.objects.filter(username_id=u_qs).all()
+
+        # return r_qs
+        return r_qs
+
+    def get_context_data(self, **kwargs):
+        return super(JobList, self).get_context_data(**kwargs)
+
+
+class JobDetail(DetailView):
+    model = Job
+    template_name = "accounts/employer/job_detail.html"
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        return context
+
+
+from django.core.exceptions import PermissionDenied
+from django.urls import reverse_lazy
+from django.views.generic import DetailView, ListView, UpdateView
+
+from accounts.forms import UpdateCandidateForm
+from accounts.models import UserInfo, Resume, Job
+
+
 class Index(ListView):
     model = Resume
 
@@ -159,7 +337,7 @@ class UpdateCandidate(UpdateView):
     model = UserInfo
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-    template_name = "accounts/candidate/update.html"
+    template_name = "accounts/candidate/../templates/accounts/update.html"
     form_class = UpdateCandidateForm
 
     # fields = '__all__'

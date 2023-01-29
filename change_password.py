@@ -7,10 +7,11 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'StudentsParttimeJobs.settings')
 django.setup()
 from accounts.models import UserInfo
 
-username = 'a11111'
+username = 'admin'
 user = UserInfo.objects.filter(username=username).first()
-print(user)
+print(user,type(user))
 
-user.set_password('123qwe')
-
+result = user.set_password('123')
+# result.save()
+print(result)
 user.save()

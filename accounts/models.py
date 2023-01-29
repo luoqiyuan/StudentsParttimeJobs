@@ -23,6 +23,7 @@ class UserInfo(AbstractUser):
 
     # 通用信息
     phone = models.IntegerField(unique=True, verbose_name='电话', null=True, blank=True)
+    image = models.ImageField(upload_to="user_img/%Y/%m", default="default.jpg", verbose_name="用户头像")
     photo = models.ImageField(blank=True, upload_to=custom_path, verbose_name='照片', null=True)
     contact = models.CharField(max_length=50, default='', verbose_name='联系方式', blank=True)
 
@@ -33,17 +34,13 @@ class UserInfo(AbstractUser):
 
     )
 
+    class Meta:
+        ordering = ['id']
 
-class Meta:
-    ordering = ['id']
 
-
-# def save(self, **kwargs):
-#     user = super(UserInfo, self)
-#     user.set_password(self.password)
-#     user.save()
-#     return user
-
+# class UserImg(models.Model):
+#     img_name = models.CharField(max_length=50, default='<empty>', verbose_name='<empty>')
+#     photo = models.ImageField(blank=True, upload_to=custom_path, verbose_name='照片', null=True)
 
 class Resume(models.Model):
     username = models.ForeignKey(UserInfo, on_delete=models.CASCADE, related_name='学生姓名')
@@ -51,7 +48,7 @@ class Resume(models.Model):
     education = models.CharField(max_length=250, blank=False, verbose_name='学历')
     education_major = models.CharField(max_length=250, blank=False, verbose_name='专业')
     current_location = models.CharField(max_length=250, blank=True, verbose_name='现居住地')
-    image = models.ImageField(upload_to='candidate/%Y/%m/%d', blank=True, verbose_name='图片')
+    image = models.ImageField(upload_to='user_img/%Y/%m/%d', blank=True, verbose_name='图片')
     detail = models.TextField(verbose_name='工作经历/能力简述', blank=True)
     is_active = models.BooleanField(default=True)
 

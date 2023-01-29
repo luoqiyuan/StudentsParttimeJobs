@@ -9,21 +9,23 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     #
     path('login/', views.user_login, name='login'),
+    # path('login/', views.LoginUser, name='login'),
     path('logout/', views.user_logout, name='logout'),
     #
     path('info_index/<int:pk>/', views.info_index, name='info_index'),
-
+    path('update_img/', views.UploadImageView.as_view(), name='update_img'),
     #
     path('change_password/', views.change_password, name='change_password'),
 
     path('candidate/<int:id>/', views.CandidateDetail.as_view(), name='candidate'),
-    path('update_candidate/<int:id>/', views.UpdateCandidate.as_view(), name='update_candidate'),
+    path('update_candidate/<int:id>/', views.UpdateCandidateView.as_view(), name='update_candidate'),
 
     path('resume_list/', views.ResumeList.as_view(), name='resume_list'),
     path('resume_detail/<int:id>', views.ResumeDetail.as_view(), name='resume_detail'),
     path('create_resume/', views.CreateResume.as_view(), name='create_resume'),
 
     path('employer/<int:id>/', views.EmployerDetail.as_view(), name='employer'),
+    path('update_employer/<int:id>/', views.UpdateEmployerView.as_view(), name='update_employer'),
     path('job_list/', views.JobList.as_view(), name='job_list'),
     path('job_detail/<int:id>', views.JobDetail.as_view(), name='job_detail'),
 

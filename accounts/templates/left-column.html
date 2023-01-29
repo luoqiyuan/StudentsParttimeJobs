@@ -9,7 +9,7 @@
                     {#            <a class="dropdown-item" href="{% url 'accounts:reader_detail' request.user.id %}">信息变更</a>#}
                 {% endif %}
 
-                <a href="{#% url 'accounts:change_password' %#}">修改密码</a>
+                <a href="{% url 'accounts:change_password' %}">修改密码</a>
                 <a href="{% url 'accounts:logout' %}">退出系统</a>
 
             </div>
@@ -30,8 +30,9 @@
                 {% if request.user.id %}
                     {#            <a class="dropdown-item" href="{% url 'accounts:reader_detail' request.user.id %}">信息变更</a>#}
                 {% endif %}
-
-                <a href="{#% url 'accounts:change_password' %#}">修改密码</a>
+                <a href="{% url 'accounts:update_employer' request.user.id %}">修改信息</a>
+                <a href="{% url 'accounts:update_img' %}">修改图片</a>
+                <a href="{% url 'accounts:change_password' %}">修改密码</a>
                 <a href="{% url 'accounts:logout' %}">退出系统</a>
 
             </div>

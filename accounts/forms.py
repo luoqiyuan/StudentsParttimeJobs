@@ -84,7 +84,19 @@ class CreateResumeForm(forms.ModelForm):
 class UpdateCandidateForm(forms.ModelForm):
     class Meta:
         model = UserInfo
-        fields = ['photo', 'phone', 'email', 'contact']
+        fields = ['photo', 'phone', 'email', 'contact', 'nickname', 'sex']
+
+
+class UpdateEmployer(forms.ModelForm):
+    class Meta:
+        model = UserInfo
+        fields = ['phone', 'email', 'contact', 'company', 'city']
+
+
+class UploadImageForm(forms.ModelForm):
+    class Meta:
+        model = UserInfo
+        fields = ["image"]
 
 
 #
@@ -96,12 +108,10 @@ class UpdateCandidateForm(forms.ModelForm):
 class ChangePasswordForm(forms.Form):
     # username = forms.CharField()
     # old_password = forms.CharField(widget=forms.PasswordInput())
-    new_password = forms.CharField(widget=forms.PasswordInput(),label='输入新的密码')
-    password2 = forms.CharField(widget=forms.PasswordInput(),label='重新输入密码')
+    new_password = forms.CharField(widget=forms.PasswordInput(), label='输入新的密码')
+    password2 = forms.CharField(widget=forms.PasswordInput(), label='重新输入密码')
     # if new_password ==password2:
     #     UserInfo.objects.filter(id=requests.user.id)
-
-
 
 # class BookEditForm(forms.Form):
 #     ISBN = forms.CharField(max_length=20)  # 国际标准书号 主键
