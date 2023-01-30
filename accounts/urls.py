@@ -28,7 +28,7 @@ urlpatterns = [
     path('update_employer/<int:id>/', views.UpdateEmployerView.as_view(), name='update_employer'),
     path('job_list/', views.JobList.as_view(), name='job_list'),
     path('job_detail/<int:id>', views.JobDetail.as_view(), name='job_detail'),
-
+    path('users/send/',views.user_send,name=' user_send'),
     # path('manager/<int:id>/', views.MangerDetail.as_view(), name='manager'),
 
     # path('job_list/', views.JobList.as_view(), name='job_list'),

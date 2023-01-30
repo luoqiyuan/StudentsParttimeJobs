@@ -17,29 +17,32 @@
                 <h1 style="background-color: coral">{{ user.name }}</h1>
 
                 <img src="/media/user_img/{{ user.id }}.jpg" width="150" height="200" style="z-index: 100"/>
-                <p>男| 20岁 | 学生 | 地址 ：上海</p>
-                <p>手机：{{user.photo}} | 微信：18640941111 | 邮箱：186409@qq.com</p><strong></strong>
+                <p>id{{ object.id }} </p>
+                <p>title {{ object.title }}</p>
+                <p>salary {{ object.salary }}</p>
+                <p>requirement{{ object.requirement }}</p>
+
+                <p>employer{{ object.employer }}</p>
+
+
             </section>
             <hr/>
-            <section>
+            {% if request.user.user_type == 'Candidate' %}
+                <button id="contact">投递简历</button>
+            {% elif request.user.user_type == 'Employer' %}
+                <button id="edit">编辑</button>
 
-                <h3>联系方式</h3>
+            {% endif %}
 
-                <p>
 
-                    <strong></strong>{{ user.contact }}
-                </p>
-            </section>
             <hr/>
 
         </article>
     </div>
     </div>
-{#    <script>#}
-{#        $("body > div.body > div.lefts > nav > ul > li:nth-child(2)").removeClass("active");#}
-{#        $("body > div.body > div.lefts > nav > ul > li:nth-child(1)").addClass("active");#}
-{#        body.style.background = "none";#}
-{#    </script>#}
+        <script>
+
+        </script>
 
 {% endblock %}
 {% block css %}

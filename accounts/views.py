@@ -1,20 +1,42 @@
 from django.contrib.auth import logout, authenticate, login
+from django.core.exceptions import PermissionDenied
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.urls import reverse_lazy
 from django.views import View
-from django.views.generic import DetailView, ListView, UpdateView, CreateView
+from django.views.generic import CreateView
+from django.views.generic import DetailView, ListView, UpdateView
 
-from accounts.forms import LoginForm, UserRegistrationForm, UpdateCandidateForm, ChangePasswordForm, UpdateEmployer, \
+from accounts.forms import LoginForm, UserRegistrationForm, ChangePasswordForm, UpdateEmployer, \
     UploadImageForm, CreateResumeForm
-from .models import *
+from accounts.forms import UpdateCandidateForm
+from accounts.models import UserInfo, Resume, Job, Contact
 
 
 # import view_class.user_views
 # import view_class.user_views
 
 # Create your view_class here.
+class Index(ListView):
+    model = Resume
+
+    template_name = "accounts/index.html"
+
+    slug_field = 'id'
+    slug_url_kwarg = 'id'
+
+    def get_queryset(self):
+        # user_id = self.request.user.id
+
+        # u_qs = UserInfo.objects.filter(id=user_id).first()
+
+        r_qs = Resume.objects.all()[:3]
+
+        # return r_qs
+        print(r_qs)
+        return r_qs
+
 
 def user_logout(request):
     logout(request)
@@ -110,42 +132,30 @@ def change_password(request):
 
 
 #
-class Index(ListView):
-    model = Resume
-
-    template_name = "accounts/index.html"
-
-    slug_field = 'id'
-    slug_url_kwarg = 'id'
-
-    def get_queryset(self):
-        # user_id = self.request.user.id
-
-        # u_qs = UserInfo.objects.filter(id=user_id).first()
-
-        r_qs = Resume.objects.all()[:3]
-
-        # return r_qs
-        print(r_qs)
-        return r_qs
-
-    def get_context_data(self, **kwargs):
-        # 公告栏额外信息
-        # context['info'] = UserProfile.objects.get(username=username)....
-
-        return super(Index, self).get_context_data(**kwargs)
-
-
-class CandidateDetail(DetailView):
-    model = UserInfo
-    template_name = "accounts/candidate/information.html"
-    slug_field = 'id'  # 需要查询的字段
-    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        return context
+# class Index(ListView):
+#     model = Resume
+#
+#     template_name = "accounts/index.html"
+#
+#     slug_field = 'id'
+#     slug_url_kwarg = 'id'
+#
+#     def get_queryset(self):
+#         # user_id = self.request.user.id
+#
+#         # u_qs = UserInfo.objects.filter(id=user_id).first()
+#
+#         r_qs = Resume.objects.all()[:3]
+#
+#         # return r_qs
+#         print(r_qs)
+#         return r_qs
+#
+#     def get_context_data(self, **kwargs):
+#         # 公告栏额外信息
+#         # context['info'] = UserProfile.objects.get(username=username)....
+#
+#         return super(Index, self).get_context_data(**kwargs)
 
 
 class UpdateCandidateView(UpdateView):
@@ -185,16 +195,6 @@ class UploadImageView(View):
 
     # qs = UserInfo.objects.filter(id=pk).first()
 
-    class EmployerDetail(DetailView):
-        model = UserInfo
-        template_name = "accounts/employer/information.html"
-        slug_field = 'id'  # 需要查询的字段
-        slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-
-        def get_context_data(self, **kwargs):
-            context = super().get_context_data(**kwargs)
-
-            return context
 
 class UpdateEmployerView(UpdateView):
     model = UserInfo
@@ -224,22 +224,39 @@ class CreateResume(CreateView):
 class ResumeList(ListView):
     model = Resume
     template_name = "accounts/candidate/resume_list.html"
-
-    slug_field = 'id'  # 需要查询的字段
-    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    paginate_by = 5
 
     def get_queryset(self):
         user_id = self.request.user.id
-        print(user_id, 'd2')
+
         u_qs = UserInfo.objects.filter(id=user_id).first()
-        print(u_qs)
+
         r_qs = Resume.objects.filter(username_id=u_qs).all()
-        print(r_qs)
-        # return r_qs
+
         return r_qs
 
     def get_context_data(self, **kwargs):
         return super(ResumeList, self).get_context_data(**kwargs)
+
+
+class JobList(ListView):
+    model = Job
+    template_name = "accounts/employer/job_list.html"
+    paginate_by = 5
+
+    def get_queryset(self):
+        user_id = self.request.user.id
+
+        r_qs = Job.objects.filter(employer_id=user_id).all()
+        # r_qs = Job.objects.all()
+
+        # return r_qs
+        return r_qs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        return context
 
 
 class ResumeDetail(DetailView):
@@ -254,27 +271,6 @@ class ResumeDetail(DetailView):
         return context
 
 
-class JobList(ListView):
-    model = Job
-    template_name = "accounts/employer/job_list.html"
-
-    slug_field = 'id'  # 需要查询的字段
-    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-
-    def get_queryset(self):
-        user_id = self.request.user.id
-
-        u_qs = UserInfo.objects.filter(id=user_id).first()
-
-        r_qs = Resume.objects.filter(username_id=u_qs).all()
-
-        # return r_qs
-        return r_qs
-
-    def get_context_data(self, **kwargs):
-        return super(JobList, self).get_context_data(**kwargs)
-
-
 class JobDetail(DetailView):
     model = Job
     template_name = "accounts/employer/job_detail.html"
@@ -285,40 +281,6 @@ class JobDetail(DetailView):
         context = super().get_context_data(**kwargs)
 
         return context
-
-
-from django.core.exceptions import PermissionDenied
-from django.urls import reverse_lazy
-from django.views.generic import DetailView, ListView, UpdateView
-
-from accounts.forms import UpdateCandidateForm
-from accounts.models import UserInfo, Resume, Job
-
-
-class Index(ListView):
-    model = Resume
-
-    template_name = "accounts/index.html"
-
-    slug_field = 'id'
-    slug_url_kwarg = 'id'
-
-    def get_queryset(self):
-        # user_id = self.request.user.id
-
-        # u_qs = UserInfo.objects.filter(id=user_id).first()
-
-        r_qs = Resume.objects.all()[:3]
-
-        # return r_qs
-        print(r_qs)
-        return r_qs
-
-    def get_context_data(self, **kwargs):
-        # 公告栏额外信息
-        # context['info'] = UserProfile.objects.get(username=username)....
-
-        return super(Index, self).get_context_data(**kwargs)
 
 
 class CandidateDetail(DetailView):
@@ -365,67 +327,17 @@ class EmployerDetail(DetailView):
         return context
 
 
-class ResumeList(ListView):
-    model = Resume
-    template_name = "accounts/candidate/resume_list.html"
-
-    slug_field = 'id'  # 需要查询的字段
-    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-
-    def get_queryset(self):
-        user_id = self.request.user.id
-        print(user_id, 'd2')
-        u_qs = UserInfo.objects.filter(id=user_id).first()
-        print(u_qs)
-        r_qs = Resume.objects.filter(username_id=u_qs).all()
-        print(r_qs)
-        # return r_qs
-        return r_qs
-
-    def get_context_data(self, **kwargs):
-        return super(ResumeList, self).get_context_data(**kwargs)
-
-
-class ResumeDetail(DetailView):
-    model = Resume
-    template_name = "accounts/candidate/resume_detail.html"
-    slug_field = 'id'  # 需要查询的字段
-    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        return context
-
-
-class JobList(ListView):
-    model = Job
-    template_name = "accounts/employer/job_list.html"
-
-    slug_field = 'id'  # 需要查询的字段
-    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-
-    def get_queryset(self):
-        user_id = self.request.user.id
-
-        u_qs = UserInfo.objects.filter(id=user_id).first()
-
-        r_qs = Resume.objects.filter(username_id=u_qs).all()
-
-        # return r_qs
-        return r_qs
-
-    def get_context_data(self, **kwargs):
-        return super(JobList, self).get_context_data(**kwargs)
-
-
-class JobDetail(DetailView):
-    model = Job
-    template_name = "accounts/employer/job_detail.html"
-    slug_field = 'id'  # 需要查询的字段
-    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        return context
+def user_send(request):
+    user_id = request.user.id
+    resume = request.POST.get('resume_id')
+    job = request.POST.get('job_id')
+    action = request.POST.get('action')
+    if resume and action:
+        try:
+            resume = Resume.objects.filter(id=resume)
+            if action == 'send':
+                Contact.objects.get_or_create(resume=resume, job=job)
+                return JsonResponse({'status': 'ok'})
+            else:
+                return JsonResponse({'status': 'ko'})
+    return JsonResponse({'status': 'ko'})

@@ -8,7 +8,7 @@ import django
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'StudentsParttimeJobs.settings')
 
 django.setup()
-from accounts.models import UserInfo, Resume
+from accounts.models import UserInfo, Resume, Job
 
 from faker import Factory, Faker
 
@@ -54,7 +54,30 @@ def init_resume_data(amount=50):
         print(new_resume)
 
 
+def init_job_data(amount=30):
+    user_qs = UserInfo.objects.filter(id=5, user_type='Employer').first()
+
+    for i in range(0, amount):
+        fk = Faker(locale="zh-CN")
+        title = f'{i}: 招聘标题{amount}'
+        salary = random.choice([5000, 10000, 7000])
+        requirement = fk.paragraphs()
+        employer = user_qs
+        new_resume = Job.objects.create(title=title, salary=salary, requirement=requirement, employer=employer)
+        print(new_resume)
+
+
+def t1():
+    user_id = 5
+    u_qs = UserInfo.objects.filter(id=user_id).first()
+
+    r_qs = Job.objects.filter(employer_id=u_qs).all()
+    print(r_qs)
+
+
 if __name__ == '__main__':
     # init_candidate_data()
     # init_candidate_data(50)
-    init_resume_data(50)
+    # init_resume_data(50)
+    init_job_data()
+    # t1()

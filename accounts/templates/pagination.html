@@ -1,76 +1,43 @@
 <div class="pagination_box row">
-	<ul class="pagination justify-content-center">
-		{% if page_obj.has_previous %}
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
 
-			<li class="page-item">
-				<a class="page-link" href="?page={{page_obj.previous_page_number}}">
-					上一页</a>
-
-
-			</li>
-			<li class="page-item">
-				<a class="page-link" href="?page={{page_obj.previous_page_number}}">
-					{{page_obj.number|add:-1}}</a>
-			</li>
-		{% endif %}
-
-		{%if paginator.num_pages == 1 %}
-		<li class="page-item active">
-			<a class="page-link" href="?page=1">
-				1</a>
-		</li>
-		{%else%}
-		<li class="page-item active">
-			<a class="page-link" href="?page={{page_obj.number}}">
-				{{page_obj.number}}</a>
-		</li>
-		{% endif %}
-		<!-- <li>{{page_obj.number}}/{{page_obj.paginator.num_pages}}</li> -->
-
-		{% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                    上一页</a>
 
 
-			<li class="page-item">
-				<a class="page-link" href="?page={{page_obj.next_page_number}}">
-					{{page_obj.number|add:+1}}</a>
-			</li>
-			<li class="page-item"><a class="page-link" href="?page={{page_obj.next_page_number}}">下一页</a></li>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                    {{ page_obj.number|add:-1 }}</a>
+            </li>
+        {% endif %}
 
-		{% endif %}
-		<li><a class="page-link" href="#">共{{paginator.num_pages}}页 </a></li>
-	</ul>
+        {% if paginator.num_pages == 1 %}
+            <li class="page-item active">
+                <a class="page-link" href="?page=1">
+                    1</a>
+            </li>
+        {% else %}
+            <li class="page-item active">
+                <a class="page-link" href="?page={{ page_obj.number }}">
+                    {{ page_obj.number }}</a>
+            </li>
+        {% endif %}
+        <!-- <li>{{page_obj.number}}/{{page_obj.paginator.num_pages}}</li> -->
+
+        {% if page_obj.has_next %}
+
+
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                    {{ page_obj.number|add:+1 }}</a>
+            </li>
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">下一页</a></li>
+
+        {% endif %}
+        <li><a class="page-link" href="#">共{{ paginator.num_pages }}页 </a></li>
+    </ul>
 </div>
 
-
-{#<div class="pagination col-12">#}
-{#{% for contact in page_obj %}#}
-    {# Each "contact" is a Contact model object. #}
-{#    {{ contact.full_name|upper }}<br>#}
-{##}
-{##}
-{#{% endfor %}#}
-{#    <span class="step-links pagination">#}
-{#        <a href="?page=1">首页</a>#}
-{#        {% if page_obj.has_previous %}#}
-{#             <a href="?page={{ page_obj.previous_page_number }}">上一页</a>#}
-{#             <span class="current">#}
-{#             {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}.#}
-{#            </span>#}
-{##}
-{#            {% else %}#}
-{#            <span class="current">#}
-{#             {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}.#}
-{#            </span>#}
-{#        {% endif %}#}
-{##}
-{##}
-{##}
-{#        {% if page_obj.has_next %}#}
-{##}
-{#            <a href="?page={{ page_obj.next_page_number }}">下一页</a>#}
-{#            <a href="?page={{ page_obj.paginator.num_pages }}">末页</a>#}
-{#            {% else %}#}
-{#            <span>最后一页</span>#}
-{#        {% endif %}#}
-{#    </span>#}
-{#</div>#}

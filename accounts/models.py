@@ -38,10 +38,6 @@ class UserInfo(AbstractUser):
         ordering = ['id']
 
 
-# class UserImg(models.Model):
-#     img_name = models.CharField(max_length=50, default='<empty>', verbose_name='<empty>')
-#     photo = models.ImageField(blank=True, upload_to=custom_path, verbose_name='照片', null=True)
-
 class Resume(models.Model):
     username = models.ForeignKey(UserInfo, on_delete=models.CASCADE, related_name='学生姓名')
     university = models.CharField(blank=True, max_length=200, verbose_name='在读院校')
@@ -59,8 +55,17 @@ class Job(models.Model):
     content = models.CharField(max_length=250, blank=True, verbose_name='工作内容')
     salary = models.CharField(max_length=250, blank=True, verbose_name='薪资')
     requirement = models.CharField(max_length=250, blank=True, verbose_name='岗位要求')
+
+
 # 武汉盛青靖达信息咨询有限公司  公司性质  公司规模 公司地址 企业邮箱 公司官网 招聘职位 关键字 职位描述 工作内容 岗位要求
 
-# 公告栏
+# 投递记录
+class Contact(models.Model):
+    user_from_resume = models.ForeignKey('Resume', related_name='投递简历', on_delete=models.CASCADE)
+    user_to_job = models.ForeignKey('Job', related_name='投递职位', on_delete=models.CASCADE)
+    created = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    def __str__(self):
+        return f'{{self.created}}: {{user_from_resume}}投递给了{{user_to_job }}'
 
 # 私信
