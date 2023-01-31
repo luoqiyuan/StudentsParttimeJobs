@@ -1,11 +1,11 @@
 from django.contrib.auth import logout, authenticate, login
 from django.core.exceptions import PermissionDenied
-from django.http import HttpResponse, JsonResponse
+from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.urls import reverse_lazy
 from django.views import View
-from django.views.generic import CreateView
+from django.views.generic import CreateView, DeleteView
 from django.views.generic import DetailView, ListView, UpdateView
 
 from accounts.forms import LoginForm, UserRegistrationForm, ChangePasswordForm, UpdateEmployer, \
@@ -79,7 +79,7 @@ def info_index(request, pk):
     elif user_type == 'Employer':
         return redirect(reverse("accounts:employer", args=[request.user.id]))
     elif user_type == 'Manager':
-        return HttpResponse('管理员登录成功')
+        return redirect(reverse("accounts:manager_job_list"))
 
 
 def register(request):
@@ -279,7 +279,8 @@ class JobDetail(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-
+        context['resume'] = Resume.objects.filter(username_id=self.request.user.id).first()
+        print(context)
         return context
 
 
@@ -327,17 +328,171 @@ class EmployerDetail(DetailView):
         return context
 
 
-def user_send(request):
-    user_id = request.user.id
-    resume = request.POST.get('resume_id')
-    job = request.POST.get('job_id')
-    action = request.POST.get('action')
-    if resume and action:
+def resume_send(request, ):
+    resume = Resume.objects.filter(username_id=request.user.id).first().id
+    print(resume)
+    job = request.POST.get('job')
+    if resume and job:
         try:
-            resume = Resume.objects.filter(id=resume)
-            if action == 'send':
-                Contact.objects.get_or_create(resume=resume, job=job)
-                return JsonResponse({'status': 'ok'})
-            else:
-                return JsonResponse({'status': 'ko'})
+            Contact.objects.get_or_create(user_from_resume_id=resume, user_to_job_id=job)
+            return JsonResponse({'status': 'ok'})
+        except Contact.DoesNotExist:
+            return JsonResponse({'status': 'ko'})
     return JsonResponse({'status': 'ko'})
+
+
+# 通用删除视图
+
+
+# 分割线 ------------------------------
+# manager
+class ManageCandidateList(ListView):
+    model = UserInfo
+    template_name = "accounts/manager/list/candidate_list.html"
+    paginate_by = 5
+
+    def get_queryset(self):
+        r_qs = UserInfo.objects.filter(user_type='Candidate').all()
+        return r_qs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        return context
+
+
+class ManageCandidateUpdateView(UpdateView):
+    model = UserInfo
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = '__all__'
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class ManageEmployerList(ListView):
+    model = UserInfo
+    template_name = "accounts/employer/job_list.html"
+    paginate_by = 5
+
+    def get_queryset(self):
+        r_qs = UserInfo.objects.filter(user_type='Employer').all()
+        return r_qs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        return context
+
+
+class ManageEmployerUpdateView(UpdateView):
+    model = UserInfo
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = '__all__'
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class ManageResumeList(ResumeList):
+    # model = Resume
+    # template_name = "accounts/employer/job_list.html"
+    # paginate_by = 5
+
+    def get_queryset(self):
+        r_qs = Resume.objects.all()
+        return r_qs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        return context
+
+
+class ManageResumeUpdateView(UpdateView):
+    model = Resume
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = '__all__'
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class ManageJobList(ListView):
+    model = Job
+    template_name = "accounts/employer/job_list.html"
+    paginate_by = 5
+
+    def get_queryset(self):
+        r_qs = Job.objects.all()
+        return r_qs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        return context
+
+
+class ManageJobUpdateView(UpdateView):
+    model = Job
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = '__all__'
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class DeleteUserView(DeleteView):
+    model = UserInfo
+    template_name = 'accounts/manager/detail/templates/accounts/manager/delete.html'
+
+    success_url = reverse_lazy('accounts:index')
+
+
+class DeleteResumeView(DeleteView):
+    model = Resume
+    template_name = 'accounts/manager/detail/templates/accounts/manager/delete.html'
+
+    success_url = reverse_lazy('accounts:index')
+
+
+class DeleteJobView(DeleteView):
+    model = Job
+    template_name = 'accounts/manager/detail/templates/accounts/manager/delete.html'
+
+    success_url = reverse_lazy('accounts:index')
+
+
+class DeleteContactView(DeleteView):
+    model = Contact
+    template_name = 'accounts/manager/detail/templates/accounts/manager/delete.html'
+
+    success_url = reverse_lazy('accounts:index')

@@ -28,7 +28,8 @@
             </section>
             <hr/>
             {% if request.user.user_type == 'Candidate' %}
-                <button id="contact">投递简历</button>
+                {% csrf_token %}
+                <button class="sends">投递</button>
             {% elif request.user.user_type == 'Employer' %}
                 <button id="edit">编辑</button>
 
@@ -40,11 +41,35 @@
         </article>
     </div>
     </div>
-        <script>
+    <script>
 
-        </script>
+    </script>
 
 {% endblock %}
 {% block css %}
     <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
+{% endblock %}
+{% block js %}
+    <script>
+        $(".sends").click(function () {
+            var token = $("[name = 'csrfmiddlewaretoken']").val()
+            $.post("{% url 'accounts:resume_send' %}", {
+                    "csrfmiddlewaretoken": token,
+                    'resume':{{ request.user.id }},
+                    'job': {{ object.id }},
+                    'show':'showssss',
+                },
+                function (data) {
+                    console.log("数据: \n" + data + "\n状态: " + data['status']);
+                });
+        });
+    </script>
+
+    {#        e.preventDefault();#}
+    {#        $.post('{% url 'accounts:resume_send' %}', {#}
+    {#        id: $(this).data('id'),#}
+    {#        action: $(this).data('action')#}
+
+
+
 {% endblock %}

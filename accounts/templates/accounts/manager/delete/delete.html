@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}用户详情{% endblock %}
+</title>
+
+
+
+{% block content %}
+    {% include "left-column.html" %}
+    <div class="col-md-10 ">
+
+        <article style="border-radius: 2%;">
+
+            <!-- 模块间 用hr隔开-->
+            <section class="bio">
+                <div class="alert alert-danger ">是否删除{{ object.name }}的全部信息</div>
+                <form method="post">{% csrf_token %}
+                    <p>Are you sure you want to delete "{{ object }}"?</p>
+                    {{ form }}
+                    <input type="submit" value="Confirm">
+                </form>
+
+                <hr/>
+
+        </article>
+    </div>
+    </div>
+    <script>
+
+    </script>
+
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
+{% endblock %}

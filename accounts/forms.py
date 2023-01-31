@@ -1,6 +1,6 @@
 from django import forms
 
-from accounts.models import UserInfo, Resume
+from accounts.models import UserInfo, Resume, Job
 
 
 # from library.models import Reader
@@ -91,6 +91,18 @@ class UpdateEmployer(forms.ModelForm):
     class Meta:
         model = UserInfo
         fields = ['phone', 'email', 'contact', 'company', 'city']
+
+
+class UpdateJob(forms.ModelForm):
+    class Meta:
+        model = Job
+        fields = '__all__'
+
+
+class UpdateResume(forms.ModelForm):
+    class Meta:
+        model = Resume
+        fields = '__all__'
 
 
 class UploadImageForm(forms.ModelForm):

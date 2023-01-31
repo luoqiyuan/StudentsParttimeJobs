@@ -1,6 +1,7 @@
 from django.urls import path
 
 from accounts import views
+from accounts.views import DeleteUserView, DeleteJobView, DeleteContactView, DeleteResumeView
 
 app_name = 'accounts'
 # routers = routers.DefaultRouter()
@@ -28,7 +29,27 @@ urlpatterns = [
     path('update_employer/<int:id>/', views.UpdateEmployerView.as_view(), name='update_employer'),
     path('job_list/', views.JobList.as_view(), name='job_list'),
     path('job_detail/<int:id>', views.JobDetail.as_view(), name='job_detail'),
-    path('users/send/',views.user_send,name=' user_send'),
+    # 投递简历
+    path('resume_send/', views.resume_send, name='resume_send'),
+
+    path('manager_candidate_list/', views.ManageCandidateList.as_view(), name='manager_candidate_list'),
+    path('manage_candidate_update/<int:id>/', views.ManageCandidateUpdateView.as_view(), name='manage_candidate_update'),
+
+    path('manager_employer_list/', views.ManageEmployerList.as_view(), name='manager_employer_list'),
+    path('manage_employer_update/<int:id>/', views.ManageEmployerUpdateView.as_view(), name='manage_employer_update'),
+
+    path('manager_resume_list/', views.ManageResumeList.as_view(), name='manager_resume_list'),
+    path('manage_resume_update/<int:id>/', views.ManageResumeUpdateView.as_view(), name='manage_resume_update'),
+
+    path('manager_job_list/', views.ManageJobList.as_view(), name='manager_job_list'),
+    path('manage_job_update/<int:id>/', views.ManageJobUpdateView.as_view(), name='manage_job_update'),
+
+    path(' ', views.Index.as_view(), name='index'),
+
+    path('delete_user/<int:id>/', DeleteUserView.as_view(), name='delete_user'),
+    path('delete_resume/<int:id>/', DeleteResumeView.as_view(), name='delete_delete_resume'),
+    path('delete_job/<int:id>/', DeleteJobView.as_view(), name='delete_jo'),
+    path('delete_contact/<int:id>/', DeleteContactView.as_view(), name='delete_contact'),
     # path('manager/<int:id>/', views.MangerDetail.as_view(), name='manager'),
 
     # path('job_list/', views.JobList.as_view(), name='job_list'),
@@ -37,7 +58,7 @@ urlpatterns = [
     # path('index/', views.BookListView.as_view(), name='index'),
     # # 默认
     # path('show/', views.show, name='show'),
-    path('', views.Index.as_view(), name='index'),
+
     # path("<int:ISBN>/", views.BookDetailView.as_view(), name='book_detail'),
     # path('reader/<int:id>', views.ReaderDetailView.as_view(), name='reader_detail')
     # path('', views.BookView.as_view({'get': 'list', 'post': 'create', }), name='book_view'),
@@ -45,31 +66,7 @@ urlpatterns = [
     #     'get': 'retrieve', 'put': 'update', 'delete': 'destroy'
     # }), name='book_detail'),
 
-    # re_path('(?P<id>\d+)', views.BookDetailView.as_view(), name='book_detail'),
-
-    # path('about/', views.about'), name='about'),
-    # path('show/', views.Show.as_view(), name='show'),
-    # path('book_list/', views.BookList.as_view(), name='book_list'),
-    # path('collect_book_list/', views.CollectBookList.as_view(), name='collect_book_list'),
-    #
-    # path('search/', views.SearchBook.as_view(), name='search'),
-    # path('collect', views.Collect.as_view(), name='collect'),
-    # path('book_detail/<int:ISBN>/', views.BookDetail.as_view(), name='book_detail'),
     #
 
-    # # path('search_book/', views.SearchBook.as_view(), name='search_book'),
-    # path('register/', views.Register.as_view(), name='register'),
-    # path('borrow_book/', views.BorrowBook.as_view(), name='borrow_book'),
-    # path('renew_book/', views.RenewBook.as_view(), name='renew_book'),
-    # path('return_book/', views.ReturnBook.as_view(), name='return_book'),
-    # path('borrow_record/', views.BorrowRecord.as_view(), name='borrow_record'),
-    # path('borrow_record_history/', views.BorrowRecordHistory.as_view(), name='borrow_record_history'),
-    # path('change_password/', views.ChangePassword.as_view(), name='change_password'),
-    #
-    # path('manager_information/', views.ManagerInformation.as_view(), name='manager_information'),
-    # path('manage_user/', views.ManageUser.as_view(), name='manage_user'),
-    # path('manage_book/', views.ManageBook.as_view(), name='manage_book'),
-    # path('manage_borrow/', views.ManageBorrow.as_view(), name='manage_borrow'),
-    # path('manage_password/', views.ManagePassword.as_view(), name='manage_password'),
 ]
 # urlpatterns += routers.urls
