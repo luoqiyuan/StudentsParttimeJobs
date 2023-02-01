@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}简历详情{% endblock %}
+</title>
+
+
+
+{% block content %}
+    {% include "left-column.html" %}
+    <div class="col-md-10 ">
+
+        <article style="border-radius: 2%;">
+            <section class="bio">
+                简历信息
+            </section>
+            <!-- 模块间 用hr隔开-->
+            <section class="bio">
+                <h1 style="background-color: coral">{{ object.username.nickname }}</h1>
+                 <img src="/media/user_img/{{ user.image|default:'default.jpg' }}" width="150" height="200"
+                     style="z-index: 100"/>
+
+                <p>在读院校： {{ object.university }}</p>
+                <p>学历：{{ object.education }}</p>
+                <p>专业：{{ object.education_major }}</p>
+                <p>手机号码: {{ object.username.phone |default:"暂未提供" }}</p>
+                <p>现居地:{{ object.current_location }}</p>
+            </section>
+            <hr/>
+            <h3>照片</h3>
+            <section>
+
+
+                <img src="/media/user_img/{{ user.image|default:'default.jpg' }}" width="220" height="320"
+                     style="z-index: 100"/>
+
+            </section>
+            <hr/>
+
+        </article>
+    </div>
+
+
+
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
+{% endblock %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 <title>
-    {% block title %}用户详情{% endblock %}
+    {% block title %}公司详情{% endblock %}
 </title>
 
 
@@ -11,26 +11,27 @@
     <div class="col-md-10 ">
 
         <article style="border-radius: 2%;">
-             <section class="bio">
-                用户信息
+            <section class="bio">
+                公司信息
             </section>
             <!-- 模块间 用hr隔开-->
             <section class="bio">
-                <h1 style="background-color: coral">{{ user.name }}</h1>
+                <h1 style="background-color: coral">{{ object.company }}</h1>
 
-                <img src="/media/user_img/{{ user.id }}.jpg" width="150" height="200" style="z-index: 100"/>
-                <p>男| 20岁 | 学生 | 地址 ：上海</p>
-                <p>手机：{{object.photo}} | 微信：18640941111 | 邮箱：186409@qq.com</p><strong></strong>
+                <img src="/media/user_img/{{ user.image|default:'default.jpg' }}" width="150" height="200"
+                     style="z-index: 100"/>
+                <p>所在城市： {{ object.city }}
+                <p>手机号码: {{ object.phone |default:"暂未提供" }}</p>
+
             </section>
             <hr/>
             <section>
 
                 <h3>联系方式</h3>
 
-                <p>
 
-                    <strong></strong>{{ user.contact }}
-                </p>
+                <p><strong>办公地址：{{ object.contact }}</strong></p>
+
             </section>
             <hr/>
 

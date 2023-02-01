@@ -7,7 +7,7 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'StudentsParttimeJobs.settings')
 django.setup()
 from accounts.models import UserInfo
 
-username = 'admin'
+username = 'a11111'
 user = UserInfo.objects.filter(username=username).first()
 print(user,type(user))
 

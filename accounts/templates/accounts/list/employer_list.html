@@ -22,10 +22,10 @@
                 <div class="shows row">
                     <div class="imgs col-2">
                         {{ object.employer.company }}
-                        <a href="{% url 'accounts:job_detail' object.id %}">
+                        <a href="{% url 'accounts:employer' object.id %}">
 
-                            <img src="/media/user_img/{{ user.image }}.jpg" alt="{{ object.title }}"
-                                 style=" display:none;width: 110px"
+                            <img src="/media/user_img/{{ user.image }}" alt="{{ object.title }}"
+                                 style="width: 110px"
                                  height="160px"></a>
                     </div>
                     <div class="col-10">
@@ -33,21 +33,22 @@
 
 
                             <p style="color: rgb(23, 141, 208);">
-                                <a href="{% url 'accounts:job_detail' object.id %}">{{ object.nickname }}</a>&ensp;
+                                <a href="{% url 'accounts:employer' object.id %}">{{ object.nickname }}</a>&ensp;
 
                             </p>
+                            公司名称：{{ object.company }}
+                            所在城市：{{ object.city }}
+                            <p>
 
-                            性别:{{ object.sex }} 手机号码:{{ object.phone }}
-
+                                手机号码:{{ object.phone }}
+                                联系方式:{{ object.contact }}
+                            </p>
                         </div>
                         <p class="btn_set">
-                            <a href="{% url 'accounts:candidate' object.id %}">详情</a>
+                            <a href="{% url 'accounts:employer' object.id %}">详情</a>
                             {% if request.user.user_type == 'Manager' %}
-                                <a href="{% url 'accounts:manage_candidate_update' object.id %}">详情</a>
-                                <form action='#' method="post">
-                                    {% csrf_token %}
-                                    <button class="btn btn-danger" type="submit">删除</button>
-                                </form>
+                                <a href="{% url 'accounts:manage_employer_update' object.id %}">编辑</a>
+                                <a href="{% url 'accounts:delete_user' object.id %}">删除</a>
                             {% endif %}
 
 

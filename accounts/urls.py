@@ -44,12 +44,12 @@ urlpatterns = [
     path('manager_job_list/', views.ManageJobList.as_view(), name='manager_job_list'),
     path('manage_job_update/<int:id>/', views.ManageJobUpdateView.as_view(), name='manage_job_update'),
 
-    path(' ', views.Index.as_view(), name='index'),
+    path('', views.Index.as_view(), name='index'),
 
-    path('delete_user/<int:id>/', DeleteUserView.as_view(), name='delete_user'),
-    path('delete_resume/<int:id>/', DeleteResumeView.as_view(), name='delete_delete_resume'),
-    path('delete_job/<int:id>/', DeleteJobView.as_view(), name='delete_jo'),
-    path('delete_contact/<int:id>/', DeleteContactView.as_view(), name='delete_contact'),
+    path('delete_user/<int:pk>/', DeleteUserView.as_view(), name='delete_user'),
+    path('delete_resume/<int:pk>/', DeleteResumeView.as_view(), name='delete_resume'),
+    path('delete_job/<int:pk>/', DeleteJobView.as_view(), name='delete_job'),
+    path('delete_contact/<int:pk>/', DeleteContactView.as_view(), name='delete_contact'),
     # path('manager/<int:id>/', views.MangerDetail.as_view(), name='manager'),
 
     # path('job_list/', views.JobList.as_view(), name='job_list'),

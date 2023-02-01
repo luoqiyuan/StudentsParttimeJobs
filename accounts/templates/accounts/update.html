@@ -11,7 +11,7 @@
     <div class="col-md-10 ">
 
         <article style="border-radius: 2%;">
-            <div class="tpt-login form_box">
+            <div class="form_box">
                 <h2 class="page-header">用户登录</h2>
                 {% if message %}
                     <div class="alert alert-danger alert-dismissible ">
@@ -24,10 +24,10 @@
                     {% csrf_token %}
 
                     <div class="card-body">
-                        {{ form.as_ul }}
+                        {{ form.as_p }}
                     </div>
-                    <div class="card-footer">
-                        <input type="submit" class="btn btn-info" value="submit"/>
+                    <div>
+                        <input type="submit" class="btn btn-info" value="保存"/>
                     </div>
                 </form>
             </div>

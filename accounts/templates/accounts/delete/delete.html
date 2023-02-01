@@ -14,11 +14,12 @@
 
             <!-- 模块间 用hr隔开-->
             <section class="bio">
-                <div class="alert alert-danger ">是否删除{{ object.name }}的全部信息</div>
+                <div class="alert alert-danger ">是否删除{{ object.nickname }}的全部信息</div>
                 <form method="post">{% csrf_token %}
-                    <p>Are you sure you want to delete "{{ object }}"?</p>
+                    <p>是否删除{{ object.nickname }}的全部信息</p>
+                    <p>Are you sure you want to delete "{{ object.id }}/{{ object }}/{{ object.username }}/{{ object.title }}"?</p>
                     {{ form }}
-                    <input type="submit" value="Confirm">
+                    <input type="submit" value="Confirm/确定">
                 </form>
 
                 <hr/>

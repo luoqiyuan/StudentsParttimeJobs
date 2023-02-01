@@ -34,6 +34,9 @@ class UserInfo(AbstractUser):
 
     )
 
+    def get_sex(self):
+        return self.get_sex_display()
+
     class Meta:
         ordering = ['id']
 

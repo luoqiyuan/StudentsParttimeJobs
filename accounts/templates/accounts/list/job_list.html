@@ -21,7 +21,7 @@
 
                 <div class="shows row">
                     <div class="imgs col-2">
-                        {{ object.employer.company }}
+
                         <a href="{% url 'accounts:job_detail' object.id %}">
 
                             <img src="/media/user_img/{{ user.image }}.jpg" alt="{{ object.title }}"
@@ -33,21 +33,25 @@
 
 
                             <p style="color: rgb(23, 141, 208);">
-                                <a href="{% url 'accounts:job_detail' object.id %}">{{ object.nickname }}</a>&ensp;
-
+                                <a href="{% url 'accounts:job_detail' object.id %}">{{ object.title }}</a>&ensp;
+                                 企业名称：{{ object.employer.company }}
+                                薪资:{{ object.salary }} {{ object.content }}
                             </p>
+                            <div class=" media_scretch text-justify" style="font-size: 13px;text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;">
+                                <strong>简介:</strong>&ensp;
+                                {{ object.requirement }}
 
-                            性别:{{ object.sex }} 手机号码:{{ object.phone }}
+                            </div>
+
 
                         </div>
                         <p class="btn_set">
-                            <a href="{% url 'accounts:candidate' object.id %}">详情</a>
+                            <a href="{% url 'accounts:job_detail' object.id %}">详情</a>
                             {% if request.user.user_type == 'Manager' %}
-                                <a href="{% url 'accounts:manage_candidate_update' object.id %}">详情</a>
-                                <form action='#' method="post">
-                                    {% csrf_token %}
-                                    <button class="btn btn-danger" type="submit">删除</button>
-                                </form>
+                                <a href="{% url 'accounts:manage_job_update' object.id %}">编辑</a>
+                                <a href="{% url 'accounts:delete_job' object.id %}">删除</a>
                             {% endif %}
 
 

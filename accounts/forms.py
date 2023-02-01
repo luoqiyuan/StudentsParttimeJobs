@@ -104,7 +104,7 @@ class UpdateResume(forms.ModelForm):
         model = Resume
         fields = '__all__'
 
-
+# 修改 用户头像
 class UploadImageForm(forms.ModelForm):
     class Meta:
         model = UserInfo

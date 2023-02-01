@@ -22,6 +22,7 @@ def init_candidate_data(amount=50):
         info = fk.simple_profile()
         phone = fk.phone_number()
         contact = fk.address()
+        name = fk.name()
         education_major = fk.job()
         university = fk.city() + '大学'
         education = random.choice(['大专', '本科', '硕士', '博士'])
@@ -29,7 +30,7 @@ def init_candidate_data(amount=50):
         detail = fk.profile(fields=None, sex=None)
         paragraphs = fk.paragraphs()
         new_user = UserInfo.objects.create_user(username=info['username'], password='123qwe', phone=phone,
-                                                is_superuser=False, is_staff=False,
+                                                is_superuser=False, is_staff=False, nickname=name,
                                                 user_type='Candidate',
                                                 photo=f'{i}.jpg', contact=contact)
         new_resume = Resume.objects.create(username=new_user, university=university, education=education,
@@ -40,16 +41,21 @@ def init_candidate_data(amount=50):
 
 def init_resume_data(amount=50):
     user_qs = UserInfo.objects.filter(id=2, user_type='Candidate').first()
-    print(user_qs.username)
+
     for i in range(0, amount):
         fk = Faker(locale="zh-CN")
         contact = fk.address()
         education_major = fk.job()
+
         university = fk.city() + '大学'
         education = random.choice(['大专', '本科', '硕士', '博士'])
+        sex = random.choice(['F', 'M'])
         paragraphs = fk.paragraphs()
-        new_resume = Resume.objects.create(user=user_qs, university=university, education=education,
-                                           education_major=education_major, detail=paragraphs, current_location=contact)
+        print(sex, name, university, education, education_major, contact)
+        new_resume = Resume.objects.get_or_create(user=user_qs, university=university, education=education,
+
+                                                  sex=sex, education_major=education_major, detail=paragraphs,
+                                                  current_location=contact)
 
         print(new_resume)
 
@@ -75,9 +81,13 @@ def t1():
     print(r_qs)
 
 
+def del_user():
+    u_qs = UserInfo.objects.filter(id=user_id).first()
+
+
 if __name__ == '__main__':
-    # init_candidate_data()
+    init_candidate_data()
     # init_candidate_data(50)
     # init_resume_data(50)
-    init_job_data()
+    # init_job_data()
     # t1()

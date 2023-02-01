@@ -22,10 +22,10 @@
                 <div class="shows row">
                     <div class="imgs col-2">
                         {{ object.employer.company }}
-                        <a href="{% url 'accounts:job_detail' object.id %}">
+                        <a href="{% url 'accounts:resume_detail' object.id %}">
 
-                            <img src="/media/user_img/{{ user.id }}.jpg" alt="{{ object.title }}"
-                                 style=" display:none;width: 110px"
+                            <img src="/media/user_img/{{ user.image }}" alt="{{ object.title }}"
+                                 style="width: 110px"
                                  height="160px"></a>
                     </div>
                     <div class="col-10">
@@ -33,23 +33,32 @@
 
 
                             <p style="color: rgb(23, 141, 208);">
-                                <a href="{% url 'accounts:job_detail' object.id %}">{{ object.title }}</a>&ensp;
-                                薪资:{{ object.salary }} {{ object.content }}
+                                <a href="{% url 'accounts:resume_detail' object.id %}">{{ object.title }}
+                                    {{ object.username.nickname }}
+                                    </a>
+                                    在读院校：{{ object.university }}&ensp;
+
+
+                                &ensp; 学历：{{ object.education }}&ensp;
+                                专业：{{ object.education_major }}&ensp;
                             </p>
+
                             <div class=" media_scretch text-justify" style="font-size: 13px;text-overflow: ellipsis;
     overflow: hidden;
     white-space: normal;">
                                 <strong>简介:</strong>&ensp;
-                                {{ object.requirement }}
+                                {{ object.detail }}
 
                             </div>
 
 
                         </div>
                         <p class="btn_set">
-                            <button>详情</button>
-                            <button class="collect">收藏</button>
-                            <button onclick="rest_object({{ object.object_rest }})">借阅</button>
+                            <a href="{% url 'accounts:resume_detail' object.id %}">详情</a>
+                            {% if request.user.user_type == 'Manager' %}
+                                <a href="{% url 'accounts:manage_resume_update' object.id %}">编辑</a>
+                                <a href="{% url 'accounts:delete_resume' object.id %}">删除</a>
+                            {% endif %}
                         </p>
                     </div>
                 </div>

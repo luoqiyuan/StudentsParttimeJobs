@@ -10,7 +10,6 @@ from django.views.generic import DetailView, ListView, UpdateView
 
 from accounts.forms import LoginForm, UserRegistrationForm, ChangePasswordForm, UpdateEmployer, \
     UploadImageForm, CreateResumeForm
-from accounts.forms import UpdateCandidateForm
 from accounts.models import UserInfo, Resume, Job, Contact
 
 
@@ -163,9 +162,10 @@ class UpdateCandidateView(UpdateView):
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
     template_name = "accounts/update.html"
-    form_class = UpdateCandidateForm
 
-    # fields = '__all__'
+    # fields = ['university', 'education', 'sex', 'education_major', 'current_location',]
+    fields = ['nickname', 'sex', 'contact','phone']
+
     # 限制修改权限
     def get_object(self, *args, **kwargs):
         obj = super(UpdateCandidateView, self).get_object(*args, **kwargs)
@@ -192,8 +192,6 @@ class UploadImageView(View):
             return JsonResponse({"status": "success"})
         else:
             return JsonResponse({"status": "fail"})
-
-    # qs = UserInfo.objects.filter(id=pk).first()
 
 
 class UpdateEmployerView(UpdateView):
@@ -261,7 +259,7 @@ class JobList(ListView):
 
 class ResumeDetail(DetailView):
     model = Resume
-    template_name = "accounts/candidate/resume_detail.html"
+    template_name = "accounts/detail/resume_detail.html"
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
 
@@ -273,20 +271,20 @@ class ResumeDetail(DetailView):
 
 class JobDetail(DetailView):
     model = Job
-    template_name = "accounts/employer/job_detail.html"
+    template_name = "accounts/detail/job_detail.html"
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['resume'] = Resume.objects.filter(username_id=self.request.user.id).first()
-        print(context)
+
         return context
 
 
 class CandidateDetail(DetailView):
     model = UserInfo
-    template_name = "accounts/candidate/information.html"
+    template_name = "accounts/detail/candidate_detail.html"
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
 
@@ -300,8 +298,10 @@ class UpdateCandidate(UpdateView):
     model = UserInfo
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
-    template_name = "accounts/candidate/../templates/accounts/update.html"
-    form_class = UpdateCandidateForm
+    template_name = "accounts/update.html"
+    # form_class = UpdateCandidateForm
+
+    fields = ['username']
 
     # fields = '__all__'
     # 限制修改权限
@@ -318,7 +318,7 @@ class UpdateCandidate(UpdateView):
 
 class EmployerDetail(DetailView):
     model = UserInfo
-    template_name = "accounts/employer/information.html"
+    template_name = "accounts/detail/employer_detail.html"
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
 
@@ -328,7 +328,7 @@ class EmployerDetail(DetailView):
         return context
 
 
-def resume_send(request, ):
+def resume_send(request):
     resume = Resume.objects.filter(username_id=request.user.id).first().id
     print(resume)
     job = request.POST.get('job')
@@ -348,7 +348,7 @@ def resume_send(request, ):
 # manager
 class ManageCandidateList(ListView):
     model = UserInfo
-    template_name = "accounts/manager/list/candidate_list.html"
+    template_name = "accounts/list/candidate_list.html"
     paginate_by = 5
 
     def get_queryset(self):
@@ -365,7 +365,7 @@ class ManageCandidateUpdateView(UpdateView):
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
     template_name = "accounts/update.html"
-    fields = '__all__'
+    fields = ['username']
 
     # fields = '__all__'
     # 限制修改权限
@@ -379,7 +379,7 @@ class ManageCandidateUpdateView(UpdateView):
 
 class ManageEmployerList(ListView):
     model = UserInfo
-    template_name = "accounts/employer/job_list.html"
+    template_name = "accounts/list/employer_list.html"
     paginate_by = 5
 
     def get_queryset(self):
@@ -409,9 +409,9 @@ class ManageEmployerUpdateView(UpdateView):
 
 
 class ManageResumeList(ResumeList):
-    # model = Resume
-    # template_name = "accounts/employer/job_list.html"
-    # paginate_by = 5
+    model = Resume
+    template_name = "accounts/list/resume_list.html"
+    paginate_by = 5
 
     def get_queryset(self):
         r_qs = Resume.objects.all()
@@ -441,7 +441,7 @@ class ManageResumeUpdateView(UpdateView):
 
 class ManageJobList(ListView):
     model = Job
-    template_name = "accounts/employer/job_list.html"
+    template_name = "accounts/list/job_list.html"
     paginate_by = 5
 
     def get_queryset(self):
@@ -472,27 +472,27 @@ class ManageJobUpdateView(UpdateView):
 
 class DeleteUserView(DeleteView):
     model = UserInfo
-    template_name = 'accounts/manager/detail/templates/accounts/manager/delete.html'
+    template_name = 'accounts/delete/delete.html'
 
     success_url = reverse_lazy('accounts:index')
 
 
 class DeleteResumeView(DeleteView):
     model = Resume
-    template_name = 'accounts/manager/detail/templates/accounts/manager/delete.html'
+    template_name = 'accounts/delete/delete.html'
 
     success_url = reverse_lazy('accounts:index')
 
 
 class DeleteJobView(DeleteView):
     model = Job
-    template_name = 'accounts/manager/detail/templates/accounts/manager/delete.html'
+    template_name = 'accounts/delete/delete.html'
 
     success_url = reverse_lazy('accounts:index')
 
 
 class DeleteContactView(DeleteView):
     model = Contact
-    template_name = 'accounts/manager/detail/templates/accounts/manager/delete.html'
+    template_name = 'accounts/delete/delete.html'
 
     success_url = reverse_lazy('accounts:index')
