@@ -54,7 +54,9 @@ body {
 
 
 }
-
+.form_box p{
+    text-align: left;
+}
 .form {
 
     width: 100%;
@@ -396,8 +398,9 @@ body {
 }
 
 .tpt-login a {
-    font-size: 14px;
-    color: #3581b9;
+    font-size: 16px;
+    /*color: #3581b9;*/
+    color: whitesmoke;
 }
 
 /*.tpt-login span {*/

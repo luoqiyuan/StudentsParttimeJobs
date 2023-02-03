@@ -7,6 +7,7 @@
                 <h2 class="left ">用户管理</h2>
                 {% if request.user.id %}
                     <a href="{% url 'accounts:info_index' request.user.id %}">我的首页</a>
+
                     <a href="{% url 'accounts:change_password' %}">修改密码</a>
                     <a href="{% url 'accounts:logout' %}">退出系统</a>
 
@@ -19,9 +20,10 @@
                 <h2 class="left">个人中心</h2>
 
                 <a href="{% url 'accounts:resume_list' %}">我的简历</a>
-                <a href="{% url 'accounts:update_candidate' request.user.id %}">修改信息</a>
+                <a href="{% url 'accounts:create_resume' %}">增加简历</a>
+
                 <a href="{#% url 'accounts:borrow_record_history' %#}">我的投递记录</a>
-                <a href="{#% url 'accounts:borrow_record_history' %#}">聊天记录</a>
+
 
 
             </div>
@@ -32,9 +34,11 @@
                 {% if request.user.id %}
                     {#            <a class="dropdown-item" href="{% url 'accounts:reader_detail' request.user.id %}">信息变更</a>#}
                 {% endif %}
-                <a href="{% url 'accounts:update_employer' request.user.id %}">修改信息</a>
-                <a href="{% url 'accounts:update_img' %}">修改图片</a>
+
+                <a href="{% url 'accounts:info_index' request.user.id %}">公司信息</a>
                 <a href="{% url 'accounts:change_password' %}">修改密码</a>
+
+
                 <a href="{% url 'accounts:logout' %}">退出系统</a>
 
             </div>
@@ -42,8 +46,8 @@
             <div class="flex-fill">
                 <h2 class="left">个人中心</h2>
                 <a href="{% url 'accounts:job_list' %}">我的招聘</a>
-                <a href="{#% url 'accounts:borrow_record_history' %#}">投递箱</a>
-                <a href="{#% url 'accounts:borrow_record_history' %#}">聊天记录</a>
+                <a href="{% url 'accounts:create_job' %}">增加招聘</a>
+                <a href="{#% url 'accounts:borrow_record_history' %#}">投递列表</a>
 
 
             </div>
@@ -56,6 +60,7 @@
                 <a href="{% url 'accounts:manager_employer_list' %}">企业列表</a>
                 <a href="{% url 'accounts:manager_resume_list' %}">简历列表</a>
                 <a href="{% url 'accounts:manager_job_list' %}">招聘列表</a>
+                <a href="{% url 'accounts:create_resume' %}">增加简历</a>
                 <a href="{% url 'accounts:logout' %}">退出系统</a>
 
             </div>
@@ -78,7 +83,6 @@
                 <h2 class="left">个人中心</h2>
                 <a href="{% url 'accounts:resume_list' %}">我的简历</a>
                 <a href="{#% url 'accounts:borrow_record_history' %#}">我的投递记录</a>
-                <a href="{#% url 'accounts:borrow_record_history' %#}">聊天记录</a>
 
 
             </div>

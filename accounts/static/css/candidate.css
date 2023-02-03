@@ -1,10 +1,10 @@
-html {
+* {
     box-sizing: border-box; /* 将所有的box-sizing换成border-box */
 }
 
 body {
     background: #eee;
-    margin: 0 0;
+    margin: 30px 0;
 }
 
 article {
@@ -60,7 +60,7 @@ h4, h5, h6 {
 ul {
     margin: 0;
     padding: 0;
-
+}
 /* 使ul标签和li标签文字能够对齐 */
 
 
@@ -76,7 +76,9 @@ ul {
     margin-top: 0;
     padding: 0;
 }
-
+li::marker {
+  content: '';
+}
 .work > ol > li {
     margin: 12px 0;
 }
@@ -143,7 +145,7 @@ ul {
 .projects > ol > li h3 {
     display: inline-block;
     color: #333;
-
+}
 .major {
 
 }
@@ -195,6 +197,7 @@ ul {
 .major > .wrapper > ul > li {
     line-height: 1.5;
     margin-bottom: 8px;
+}
 
 .huojiang {
 
@@ -225,45 +228,3 @@ ul {
     color: #f60;
 }
 
-/* body{
-	    /* height: 200px; */
-
-background:
-
--webkit-linear-gradient
-(
-red, blue
-
-)
-; /* Safari 5.1 - 6.0 */
-
-background:
-
--o-linear-gradient
-(
-red, blue
-
-)
-; /* Opera 11.1 - 12.0 */
-
-background:
-
--moz-linear-gradient
-(
-red, blue
-
-)
-; /* Firefox 3.6 - 15 */
-
-background:
-
-linear-gradient
-(
-red, blue
-
-)
-; /* 标准的语法（必须放在最后） */
-}
-*
-
-/

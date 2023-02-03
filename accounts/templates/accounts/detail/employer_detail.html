@@ -18,8 +18,9 @@
             <section class="bio">
                 <h1 style="background-color: coral">{{ object.company }}</h1>
 
-                <img src="/media/user_img/{{ user.image|default:'default.jpg' }}" width="150" height="200"
+                <img src="/media/{{ user.image|default:'default' }}" width="150" height="200"
                      style="z-index: 100"/>
+
                 <p>所在城市： {{ object.city }}
                 <p>手机号码: {{ object.phone |default:"暂未提供" }}</p>
 
@@ -34,6 +35,11 @@
 
             </section>
             <hr/>
+            <div class="btn-group float-right">
+                <a href="{% url 'accounts:update_employer' request.user.id %}" class="btn btn-primary">修改信息</a>
+
+                <a href="{% url 'accounts:update_img' %}" class="btn btn-info">修改头像</a>
+            </div>
 
         </article>
     </div>

@@ -17,7 +17,7 @@
             <!-- 模块间 用hr隔开-->
             <section class="bio">
                 <h1 style="background-color: coral">{{ object.username.nickname }}</h1>
-                 <img src="/media/user_img/{{ user.image|default:'default.jpg' }}" width="150" height="200"
+                 <img src="/media/{{ user.image|default:'default.jpg' }}" width="150" height="200"
                      style="z-index: 100"/>
 
                 <p>在读院校： {{ object.university }}</p>
@@ -31,7 +31,7 @@
             <section>
 
 
-                <img src="/media/user_img/{{ user.image|default:'default.jpg' }}" width="220" height="320"
+                <img src="/media/{{ user.image|default:'default.jpg' }}" width="220" height="320"
                      style="z-index: 100"/>
 
             </section>

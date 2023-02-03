@@ -24,9 +24,8 @@
                         {{ object.employer.company }}
                         <a href="{% url 'accounts:resume_detail' object.id %}">
 
-                            <img src="/media/user_img/{{ user.image }}" alt="{{ object.title }}"
-                                 style="width: 110px"
-                                 height="160px"></a>
+                            <img src="/media/{{ user.image|default:'default' }}" width="120" height="160"
+                                 style="z-index: 100"/></a>
                     </div>
                     <div class="col-10">
                         <div class="info">
@@ -35,8 +34,8 @@
                             <p style="color: rgb(23, 141, 208);">
                                 <a href="{% url 'accounts:resume_detail' object.id %}">{{ object.title }}
                                     {{ object.username.nickname }}
-                                    </a>
-                                    在读院校：{{ object.university }}&ensp;
+                                </a>
+                                在读院校：{{ object.university }}&ensp;
 
 
                                 &ensp; 学历：{{ object.education }}&ensp;
@@ -55,10 +54,9 @@
                         </div>
                         <p class="btn_set">
                             <a href="{% url 'accounts:resume_detail' object.id %}">详情</a>
-                            {% if request.user.user_type == 'Manager' %}
-                                <a href="{% url 'accounts:manage_resume_update' object.id %}">编辑</a>
-                                <a href="{% url 'accounts:delete_resume' object.id %}">删除</a>
-                            {% endif %}
+                            <a href="{% url 'accounts:manage_resume_update' object.id %}">编辑</a>
+                            <a href="{% url 'accounts:delete_resume' object.id %}">删除</a>
+
                         </p>
                     </div>
                 </div>

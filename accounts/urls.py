@@ -1,6 +1,7 @@
 from django.urls import path
 
 from accounts import views
+from accounts import view_search
 from accounts.views import DeleteUserView, DeleteJobView, DeleteContactView, DeleteResumeView
 
 app_name = 'accounts'
@@ -23,7 +24,9 @@ urlpatterns = [
 
     path('resume_list/', views.ResumeList.as_view(), name='resume_list'),
     path('resume_detail/<int:id>', views.ResumeDetail.as_view(), name='resume_detail'),
+
     path('create_resume/', views.CreateResume.as_view(), name='create_resume'),
+    path('create_job/', views.CreateJob.as_view(), name='create_job'),
 
     path('employer/<int:id>/', views.EmployerDetail.as_view(), name='employer'),
     path('update_employer/<int:id>/', views.UpdateEmployerView.as_view(), name='update_employer'),
@@ -32,8 +35,10 @@ urlpatterns = [
     # 投递简历
     path('resume_send/', views.resume_send, name='resume_send'),
 
+    # 管理员
     path('manager_candidate_list/', views.ManageCandidateList.as_view(), name='manager_candidate_list'),
-    path('manage_candidate_update/<int:id>/', views.ManageCandidateUpdateView.as_view(), name='manage_candidate_update'),
+    path('manage_candidate_update/<int:id>/', views.ManageCandidateUpdateView.as_view(),
+         name='manage_candidate_update'),
 
     path('manager_employer_list/', views.ManageEmployerList.as_view(), name='manager_employer_list'),
     path('manage_employer_update/<int:id>/', views.ManageEmployerUpdateView.as_view(), name='manage_employer_update'),
@@ -44,6 +49,18 @@ urlpatterns = [
     path('manager_job_list/', views.ManageJobList.as_view(), name='manager_job_list'),
     path('manage_job_update/<int:id>/', views.ManageJobUpdateView.as_view(), name='manage_job_update'),
 
+    # path('manager_candidate_list/', views.ManageCandidateList.as_view(), name='manager_candidate_list'),
+    # path('manage_candidate_update/<int:id>/', views.ManageCandidateUpdateView.as_view(), name='manage_candidate_update'),
+    #
+    # path('manager_employer_list/', views.ManageEmployerList.as_view(), name='manager_employer_list'),
+    # path('manage_employer_update/<int:id>/', views.ManageEmployerUpdateView.as_view(), name='manage_employer_update'),
+    #
+    # path('manager_resume_list/', views.ManageResumeList.as_view(), name='manager_resume_list'),
+    # path('manage_resume_update/<int:id>/', views.ManageResumeUpdateView.as_view(), name='manage_resume_update'),
+    #
+    # path('manager_job_list/', views.ManageJobList.as_view(), name='manager_job_list'),
+    # path('manage_job_update/<int:id>/', views.ManageJobUpdateView.as_view(), name='manage_job_update'),
+
     path('', views.Index.as_view(), name='index'),
 
     path('delete_user/<int:pk>/', DeleteUserView.as_view(), name='delete_user'),
@@ -52,6 +69,10 @@ urlpatterns = [
     path('delete_contact/<int:pk>/', DeleteContactView.as_view(), name='delete_contact'),
     # path('manager/<int:id>/', views.MangerDetail.as_view(), name='manager'),
 
+    # path('search_candidate/', views.post_search, name='post_search')
+    # path('search/',views.post_search,name='post_search')
+    # path('search/',views.post_search,name='post_search')
+    # path('search/',views.post_search,name='post_search')
     # path('job_list/', views.JobList.as_view(), name='job_list'),
     # path('job_detail/<int:id>', views.JobDetail.as_view(), name='job_detail'),
     # path('booklist/', views.BookListView.as_view(), name='book_list'),
