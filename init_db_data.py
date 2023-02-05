@@ -51,7 +51,7 @@ def init_resume_data(amount=50):
         education = random.choice(['大专', '本科', '硕士', '博士'])
         sex = random.choice(['F', 'M'])
         paragraphs = fk.paragraphs()
-        print(sex, name, university, education, education_major, contact)
+        print(sex, fk.name, university, education, education_major, contact)
         new_resume = Resume.objects.get_or_create(user=user_qs, university=university, education=education,
 
                                                   sex=sex, education_major=education_major, detail=paragraphs,
@@ -81,13 +81,13 @@ def t1():
     print(r_qs)
 
 
-def del_user():
-    u_qs = UserInfo.objects.filter(id=user_id).first()
+# def del_user():
+#     u_qs = UserInfo.objects.filter(id=user_id).first()
 
 
 if __name__ == '__main__':
-    init_candidate_data()
+    # init_candidate_data()
     # init_candidate_data(50)
     # init_resume_data(50)
-    # init_job_data()
+    init_job_data()
     # t1()

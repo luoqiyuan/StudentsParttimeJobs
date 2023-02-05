@@ -1,5 +1,6 @@
 from django.contrib.auth import logout, authenticate, login
 from django.core.exceptions import PermissionDenied
+from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
@@ -228,12 +229,29 @@ class ResumeList(ListView):
 
     def get_queryset(self):
         user_id = self.request.user.id
+        user_type = UserInfo.objects.filter(id=user_id).first().user_type
+        wd = self.request.GET.dict().get('wd')
+        if wd:
 
-        u_qs = UserInfo.objects.filter(id=user_id).first()
+            if user_type != 'Manager':
 
-        r_qs = Resume.objects.filter(username_id=u_qs).all()
+                # 多字段查询
+                r_qs = Resume.objects.filter(
+                    Q(education_major__icontains=wd) | Q(detail__icontains=wd), username_id=user_id).all()
+                return r_qs
+            elif user_type == 'Manager':
 
-        return r_qs
+                wd = self.request.GET.dict().get('wd')
+                # 多字段查询
+                r_qs = Resume.objects.filter(
+                    Q(education_major__icontains=wd) | Q(detail__icontains=wd)).all()
+                return r_qs
+        else:
+            if user_type != 'Manager':
+                r_qs = Resume.objects.filter(username_id=user_id).all()
+            else:
+                r_qs = Resume.objects.all()
+            return r_qs
 
     def get_context_data(self, **kwargs):
         return super(ResumeList, self).get_context_data(**kwargs)
@@ -244,12 +262,36 @@ class JobList(ListView):
     template_name = "accounts/list/job_list.html"
     paginate_by = 5
 
+    # wd 为搜索关键字 word
     def get_queryset(self):
         user_id = self.request.user.id
+        user_type = UserInfo.objects.filter(id=user_id).first().user_type
+        wd = self.request.GET.dict().get('wd')
 
-        r_qs = Job.objects.filter(employer_id=user_id).all()
+        if wd:
+            r_qs = None
+            if user_type != 'Manager':
 
-        return r_qs
+                # 多字段查询
+                r_qs = Job.objects.filter(
+                    Q(title__icontains=wd) | Q(content__icontains=wd) | Q(requirement__icontains=wd)
+                    | Q(employer_id=user_id)).all()
+                # return r_qs
+            elif user_type == 'Manager':
+
+                wd = self.request.GET.dict().get('wd')
+                # 多字段查询
+                r_qs = Job.objects.filter(
+                    Q(title__icontains=wd) | Q(content__icontains=wd) | Q(requirement__icontains=wd)).all()
+
+            return r_qs
+        else:
+            if user_type != 'Manager':
+                r_qs = Job.objects.all()
+                # r_qs = Job.objects.filter(employer_id=user_id).all()
+            else:
+                r_qs = Job.objects.all()
+            return r_qs
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -386,18 +428,18 @@ class ManageEmployerUpdateView(UpdateView):
         return reverse_lazy('accounts:index')
 
 
-class ManageResumeList(ResumeList):
-    model = Resume
-    template_name = "accounts/list/resume_list.html"
-    paginate_by = 5
-
-    def get_queryset(self):
-        r_qs = Resume.objects.all()
-        return r_qs
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        return context
+# class ManageResumeList(ResumeList):
+#     model = Resume
+#     template_name = "accounts/list/resume_list.html"
+#     paginate_by = 5
+#
+#     def get_queryset(self):
+#         r_qs = Resume.objects.all()
+#         return r_qs
+#
+#     def get_context_data(self, **kwargs):
+#         context = super().get_context_data(**kwargs)
+#         return context
 
 
 class ManageResumeUpdateView(UpdateView):
@@ -417,18 +459,18 @@ class ManageResumeUpdateView(UpdateView):
         return reverse_lazy('accounts:index')
 
 
-class ManageJobList(ListView):
-    model = Job
-    template_name = "accounts/list/job_list.html"
-    paginate_by = 5
-
-    def get_queryset(self):
-        r_qs = Job.objects.all()
-        return r_qs
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        return context
+# class ManageJobList(ListView):
+#     model = Job
+#     template_name = "accounts/list/job_list.html"
+#     paginate_by = 5
+#
+#     def get_queryset(self):
+#         r_qs = Job.objects.all()
+#         return r_qs
+#
+#     def get_context_data(self, **kwargs):
+#         context = super().get_context_data(**kwargs)
+#         return context
 
 
 class ManageJobUpdateView(UpdateView):

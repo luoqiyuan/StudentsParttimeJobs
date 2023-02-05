@@ -43,10 +43,10 @@ urlpatterns = [
     path('manager_employer_list/', views.ManageEmployerList.as_view(), name='manager_employer_list'),
     path('manage_employer_update/<int:id>/', views.ManageEmployerUpdateView.as_view(), name='manage_employer_update'),
 
-    path('manager_resume_list/', views.ManageResumeList.as_view(), name='manager_resume_list'),
+    path('manager_resume_list/', views.ResumeList.as_view(), name='manager_resume_list'),
     path('manage_resume_update/<int:id>/', views.ManageResumeUpdateView.as_view(), name='manage_resume_update'),
 
-    path('manager_job_list/', views.ManageJobList.as_view(), name='manager_job_list'),
+    path('manager_job_list/', views.JobList.as_view(), name='manager_job_list'),
     path('manage_job_update/<int:id>/', views.ManageJobUpdateView.as_view(), name='manage_job_update'),
 
     # path('manager_candidate_list/', views.ManageCandidateList.as_view(), name='manager_candidate_list'),

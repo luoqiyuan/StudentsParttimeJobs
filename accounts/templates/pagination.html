@@ -1,4 +1,6 @@
+{% load static %}
 <div class="pagination_box row">
+
     <ul class="pagination justify-content-center">
         {% if page_obj.has_previous %}
 
@@ -38,6 +40,10 @@
 
         {% endif %}
         <li><a class="page-link" href="#">共{{ paginator.num_pages }}页 </a></li>
-    </ul>
-</div>
 
+    </ul>
+    <script src="{% static 'js/search_pagination.js' %}">
+
+    </script>
+
+</div>

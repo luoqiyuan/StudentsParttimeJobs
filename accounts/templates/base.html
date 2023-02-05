@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <link rel="shortcut icon" href="{% static 'favicon.ico' %}"/>
     <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <script src="{% static 'js/jquery.js' %}"></script>
 
     <title>
         {% block title %}首页{% endblock %}
@@ -45,7 +46,10 @@
                 </li>
 
                 <li class="nav-item">
-                    {#% include "search.html" %#}
+                    {#                    {% include "search.html" %}#}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url "accounts:job_list" %}">简历列表</a>
                 </li>
 
 
@@ -124,7 +128,6 @@
 
 <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
-<script src="{% static 'js/jquery.js' %}"></script>
 <script src="{% static 'js/base.js' %}"></script>
 <script src="{% static 'js/bootstrap.js' %}"></script>
 {% block css %}

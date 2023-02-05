@@ -51,6 +51,9 @@ class Resume(models.Model):
     detail = models.TextField(verbose_name='工作经历/能力简述', blank=True)
     is_active = models.BooleanField(default=True)
 
+    class Meta:
+        ordering = ['username']
+
 
 class Job(models.Model):
     employer = models.ForeignKey(UserInfo, on_delete=models.CASCADE, related_name='企业名称', blank=True, null=True)
@@ -58,6 +61,9 @@ class Job(models.Model):
     content = models.CharField(max_length=250, blank=True, verbose_name='工作内容')
     salary = models.CharField(max_length=250, blank=True, verbose_name='薪资')
     requirement = models.CharField(max_length=250, blank=True, verbose_name='岗位要求')
+
+    class Meta:
+        ordering = ['employer']
 
 
 # 武汉盛青靖达信息咨询有限公司  公司性质  公司规模 公司地址 企业邮箱 公司官网 招聘职位 关键字 职位描述 工作内容 岗位要求
@@ -70,5 +76,8 @@ class Contact(models.Model):
 
     def __str__(self):
         return f'{{self.created}}: {{user_from_resume}}投递给了{{user_to_job }}'
+
+    class Meta:
+        ordering = ['created']
 
 # 公告栏
