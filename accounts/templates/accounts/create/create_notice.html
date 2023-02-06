@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}新建公告{% endblock %}
+</title>
+
+
+
+{% block content %}
+    {% include "left-column.html" %}
+    <div class="col-md-8 ">
+
+        <article style="border-radius: 2%;">
+
+            <form action='{% url 'accounts:create_job' %}' method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <p>
+                    <button type="submit">保存</button>
+                </p>
+            </form>
+        </article>
+    </div>
+
+
+
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
+{% endblock %}

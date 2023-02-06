@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}公告详情{% endblock %}
+</title>
+
+
+
+{% block content %}
+    {% include "left-column.html" %}
+    <div class="col-md-8 ">
+
+        <article style="border-radius: 2%;">
+            <section class="bio">
+                用户信息
+            </section>
+            <!-- 模块间 用hr隔开-->
+            <section class="bio">
+                <h1 style="background-color: coral">{{ object.nickname }}</h1>
+
+                <img src="/media/{{ user.image|default:'default' }}" width="150" height="200"
+                     style="z-index: 100"/>
+                <p>性别：{{ object.get_sex }}
+                <p>手机号码:{{ object.photo |default:"暂未提供" }}</p>
+
+            </section>
+            <hr/>
+            <section>
+
+                <h3>联系方式</h3>
+
+
+                <p><strong>现居地址：{{ object.contact }} </strong></p>
+
+            </section>
+            <hr/>
+            <div class="btn-group">
+                <a href="{% url 'accounts:update_candidate' request.user.id %}" class="btn btn-primary">修改信息</a>
+
+                <a href="{% url 'accounts:update_img' %}" class="btn btn-info">修改头像</a>
+            </div>
+        </article>
+
+    </div>
+
+
+
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
+{% endblock %}

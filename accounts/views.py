@@ -9,9 +9,10 @@ from django.views import View
 from django.views.generic import CreateView, DeleteView
 from django.views.generic import DetailView, ListView, UpdateView
 
+from accounts import models
 from accounts.forms import LoginForm, UserRegistrationForm, ChangePasswordForm, UpdateEmployer, \
     UploadImageForm, CreateResumeForm, UpdateCandidateForm, CreateJobForm
-from accounts.models import UserInfo, Resume, Job, Contact
+from accounts.models import UserInfo, Resume, Job, Contact, Notice
 
 
 # import view_class.user_views
@@ -27,15 +28,17 @@ class Index(ListView):
     slug_url_kwarg = 'id'
 
     def get_queryset(self):
-        # user_id = self.request.user.id
+        r_qs = Job.objects.all()[:3]
 
-        # u_qs = UserInfo.objects.filter(id=user_id).first()
-
-        r_qs = Resume.objects.all()[:3]
-
-        # return r_qs
         print(r_qs)
         return r_qs
+
+
+def index(request):
+    if request.method == 'GET':
+        qs1 = models.Job.objects.all()[:3]
+        qs2 = models.Job.objects.all()[3:6]
+        return render(request, 'accounts/index.html', {'list1': qs1, 'list2': qs2})
 
 
 def user_logout(request):
@@ -471,6 +474,9 @@ class ManageResumeUpdateView(UpdateView):
 #     def get_context_data(self, **kwargs):
 #         context = super().get_context_data(**kwargs)
 #         return context
+
+class CreateNotice(CreateView):
+    models =Notice
 
 
 class ManageJobUpdateView(UpdateView):

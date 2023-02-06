@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}"/>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <script src="{% static 'js/jquery.js' %}"></script>
+
+    <title>
+        {% block title %}首页{% endblock %}
+    </title>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light nav_top">
+    <div class="container-fluid">
+        {#        <a class="navbar-brand" href="{% url 'accounts:book_list' %}" style="font-size: 0;"><img#}
+        {#                style="width: 24px;" src="{% static 'images/logo.png' %}" alt="" srcset=""></a>#}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class=" navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ">
+                <li class="nav-item">
+                    {#                    <a class="nav-link active" aria-current="page" href="{% url 'accounts:index' %}">#}
+                    {#                        图书馆#}
+                    {#                    </a>#}
+                </li>
+                <li class="nav-item">
+                    <!-- disabled -->
+                    <a class="nav-link" href="{% url 'accounts:login' %}">登录</a>
+                </li>
+                <li class="nav-item">
+                    <!-- disabled -->
+                    <a class="nav-link" href="{% url 'accounts:register' %}">注册</a>
+                </li>
+                <li class="nav-item">
+                    {% if request.user.is_authenticated %}
+                        <a class="nav-link" href="{% url 'accounts:info_index' request.user.id %}">我的信息</a>
+                    {% endif %}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">公告</a>
+                </li>
+
+                <li class="nav-item">
+                    {#                    {% include "search.html" %}#}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url "accounts:job_list" %}">简历列表</a>
+                </li>
+
+
+            </ul>
+            <ul class="navbar-nav mb-2 mb-lg-0 navbar-right">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        {% if request.user.is_authenticated %}
+                            {{ request.user.username }}
+                        {% else %}
+                            暂未登录
+                        {% endif %}
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li>{% if request.user.is_authenticated %}
+                            {#                             <a class="dropdown-item" href="{% url 'accounts_detail' request.user.id %}">个人信息</a>#}
+                        {% else %}
+                            暂未登录
+                        {% endif %}
+
+                        </li>
+                        <li>
+                            {% if request.user.is_authenticated %}
+
+                                <a class="dropdown-item"
+                                   href="{% url 'accounts:info_index' request.user.id %}">我的信息</a>
+                            {% endif %}
+                        </li>
+                        <li>
+                        <li>
+                            {% if request.user.is_authenticated %}
+                                <a class="dropdown-item" href="{% url 'accounts:change_password' %}">修改密码</a>
+                            {% endif %}
+                        </li>
+                        <li>
+
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="{% url 'accounts:logout' %}">退出登录</a></li>
+                    </ul>
+                </li>
+
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+<div class="root row">
+    {% block content %}
+        主界面
+    {% endblock %}
+</div>
+<a id="back-to-top" href="#" class="btn btn-primary btn-lg back-to-top" role="button" title="回到顶部↑"
+   data-toggle="tooltip" data-placement="left">
+    <span class="glyphicon glyphicon-chevron-up"></span>
+</a>
+
+<div class="footer col-md-12 container-fluid fixed-bottom bg-light">
+    <div class=" align-items-center d-flex  flex-column">
+        <div class="d-flex">
+            Copyright © 2046-2077 xxx All Rights Reserved.
+            备案号：闽ICP备xxxxxx号-c
+
+        </div>
+    </div>
+    <div class=" align-items-center d-flex  flex-column ">
+        <div class="d-flex">
+            ♥ Do have faith in what you're doing.
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+<script src="{% static 'js/base.js' %}"></script>
+<script src="{% static 'js/bootstrap.js' %}"></script>
+{% block css %}
+{% endblock %}
+{% block js %}
+{% endblock %}
+</body>
+</html>

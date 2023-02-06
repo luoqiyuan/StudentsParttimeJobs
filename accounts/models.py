@@ -80,4 +80,13 @@ class Contact(models.Model):
     class Meta:
         ordering = ['created']
 
+
 # 公告栏
+class Notice(models.Model):
+    user = models.ForeignKey('UserInfo', related_name='发布人', on_delete=models.CASCADE)
+    title = models.CharField(max_length=100, blank=True, null=True, verbose_name='标题')
+    content = models.CharField(max_length=250, blank=True, null=True, verbose_name='内容')
+    created = models.DateTimeField(auto_now_add=True, db_index=True, verbose_name='发布时间')
+
+    class Meta:
+        ordering = ['created']

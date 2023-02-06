@@ -1,7 +1,6 @@
 from django.urls import path
 
 from accounts import views
-from accounts import view_search
 from accounts.views import DeleteUserView, DeleteJobView, DeleteContactView, DeleteResumeView
 
 app_name = 'accounts'
@@ -61,7 +60,8 @@ urlpatterns = [
     # path('manager_job_list/', views.ManageJobList.as_view(), name='manager_job_list'),
     # path('manage_job_update/<int:id>/', views.ManageJobUpdateView.as_view(), name='manage_job_update'),
 
-    path('', views.Index.as_view(), name='index'),
+    # path('', views.Index.as_view(), name='index'),
+    path('', views.index, name='index'),
 
     path('delete_user/<int:pk>/', DeleteUserView.as_view(), name='delete_user'),
     path('delete_resume/<int:pk>/', DeleteResumeView.as_view(), name='delete_resume'),

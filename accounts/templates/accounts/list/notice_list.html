@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}{{ context.username }}{{ show }}公告列表{% endblock %}
+</title>
+
+
+
+{% block content %}
+
+    {% include "left-column.html" %}
+
+    <!-- list -->
+    <div class="col-md-9 ">
+        {% include "accounts/search/job.html" %}
+
+        <div class="providerTable table-hover table-bordereds bg-info-op"
+             style="position: relative;top: 40px;width:100%;">
+
+            {% for object in object_list %}
+
+                <div class="shows row">
+                    <div class="imgs col-2">
+
+                        <a href="{% url 'accounts:job_detail' object.id %}">
+
+                            <img src="/media/user_img/{{ user.image }}.jpg" alt="{{ object.title }}"
+                                 style=" display:none;width: 110px"
+                                 height="160px"></a>
+                    </div>
+                    <div class="col-10">
+                        <div class="info">
+
+
+                            <p style="color: rgb(23, 141, 208);">
+                                <a href="{% url 'accounts:job_detail' object.id %}">{{ object.title }}</a>&ensp;
+                                 企业名称：{{ object.employer.company }}
+                                薪资:{{ object.salary }} {{ object.content }}
+                            </p>
+                            <div class=" media_scretch text-justify" style="font-size: 13px;text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;">
+                                <strong>简介:</strong>&ensp;
+                                {{ object.requirement }}
+
+                            </div>
+
+
+                        </div>
+                        <p class="btn_set">
+                            <a href="{% url 'accounts:job_detail' object.id %}">详情</a>
+                            {% if request.user.user_type == 'Manager' %}
+                                <a href="{% url 'accounts:manage_job_update' object.id %}">编辑</a>
+                                <a href="{% url 'accounts:delete_job' object.id %}">删除</a>
+                            {% endif %}
+
+
+                        </p>
+                    </div>
+                </div>
+            {% endfor %}
+            {% include "pagination.html" %}
+
+        </div>
+    </div>
+
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+{% endblock %}
