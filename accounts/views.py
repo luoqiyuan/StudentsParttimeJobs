@@ -12,7 +12,7 @@ from django.views.generic import DetailView, ListView, UpdateView
 from accounts import models
 from accounts.forms import LoginForm, UserRegistrationForm, ChangePasswordForm, UpdateEmployer, \
     UploadImageForm, CreateResumeForm, UpdateCandidateForm, CreateJobForm
-from accounts.models import UserInfo, Resume, Job, Contact, Notice
+from accounts.models import UserInfo, Resume, Job, Contact, Notice, Messages
 
 
 # import view_class.user_views
@@ -476,7 +476,7 @@ class ManageResumeUpdateView(UpdateView):
 #         return context
 
 class CreateNotice(CreateView):
-    models =Notice
+    models = Notice
 
 
 class ManageJobUpdateView(UpdateView):
@@ -522,3 +522,38 @@ class DeleteContactView(DeleteView):
     template_name = 'accounts/delete/delete.html'
 
     success_url = reverse_lazy('accounts:index')
+
+
+# 测试
+# def index(request):
+#     if request.method == 'GET':
+#         qs1 = models.Job.objects.all()[:3]
+#         qs2 = models.Job.objects.all()[3:6]
+#         return render(request, 'accounts/index.html', {'list1': qs1, 'list2': qs2})
+
+def messages(request, pk=None):
+    user_id = request.user.id
+    user = UserInfo.objects.get(id=user_id)
+    if pk:
+        pk = int(pk)
+
+        user_to = UserInfo.objects.get(id=pk)
+        if request.method == 'GET':
+            if pk != user_id:
+                # UserInfo.objects.filter(user_type='Employer').all()
+                # 查询用户和对方是否私聊过
+                user_form = UserInfo.objects.get(id=user_id)
+                user_to = UserInfo.objects.get(id=pk)
+                create_messages = Messages.objects.create(user_form=user, user_to=user_to, content='')
+
+    # 获取用户所有私聊的对象
+
+    # Messages.objects.filter(user_form=user, user_to=user).all()
+
+    objs = Messages.objects.filter(user_form=user_id).all()
+
+    for obj in objs:
+        obj =obj.user_to_id
+
+    return render(request, 'accounts/message.html', locals())
+    # return HttpResponse('异常')

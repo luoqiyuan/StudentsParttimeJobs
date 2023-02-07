@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, re_path
 
 from accounts import views
 from accounts.views import DeleteUserView, DeleteJobView, DeleteContactView, DeleteResumeView
@@ -34,13 +34,16 @@ urlpatterns = [
     # 投递简历
     path('resume_send/', views.resume_send, name='resume_send'),
 
+    re_path(r'^message/(\d*)$', views.messages, name='messages'),
+
     # 管理员
     path('manager_candidate_list/', views.ManageCandidateList.as_view(), name='manager_candidate_list'),
     path('manage_candidate_update/<int:id>/', views.ManageCandidateUpdateView.as_view(),
          name='manage_candidate_update'),
 
     path('manager_employer_list/', views.ManageEmployerList.as_view(), name='manager_employer_list'),
-    path('manage_employer_update/<int:id>/', views.ManageEmployerUpdateView.as_view(), name='manage_employer_update'),
+    path('manage_employer_update/<int:id>/', views.ManageEmployerUpdateView.as_view(),
+         name='manage_employer_update'),
 
     path('manager_resume_list/', views.ResumeList.as_view(), name='manager_resume_list'),
     path('manage_resume_update/<int:id>/', views.ManageResumeUpdateView.as_view(), name='manage_resume_update'),

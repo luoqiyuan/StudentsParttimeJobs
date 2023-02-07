@@ -16,12 +16,14 @@
             <section class="bio">
                 <h1 style="background-color: coral">{{ user.name }}</h1>
 
-                <img src="/media/{{ object.employer.image }}" width="150" height="200" style="z-index: 100" alt="{{ object.employer }}"/>
+                <img src="/media/{{ object.employer.image }}" width="150" height="200" style="z-index: 100"
+                     alt="{{ object.employer }}"/>
+
                 <p>id{{ object.id }} </p>
                 <p>招聘标题: {{ object.title }}</p>
                 <p>企业名称：{{ object.employer }}</p>
                 <p>薪资： {{ object.salary }}</p>
-                <p>工作要求：{{ object.requirement }}</p>
+                <span style="display: inline">工作要求：{{ object.requirement }}</span>
 
 
             </section>
@@ -29,6 +31,17 @@
             {% if request.user.user_type == 'Candidate' %}
                 {% csrf_token %}
                 <button class="sends">投递</button>
+                <a href="{% url 'accounts:messages' object.employer_id%}" class="btn btn-info">私信</a>
+            {% elif request.user.user_type == 'Employer' %}
+                <button id="edit">编辑</button>
+
+            {% endif %}
+
+
+
+            {% if request.user.user_type == 'Candidate' %}
+                {% csrf_token %}
+
             {% elif request.user.user_type == 'Employer' %}
                 <button id="edit">编辑</button>
 
@@ -36,10 +49,9 @@
 
 
             <hr/>
-
         </article>
     </div>
-    </div>
+
     <script>
 
     </script>

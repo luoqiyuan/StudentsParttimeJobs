@@ -7,6 +7,8 @@
                 <h2 class="left ">用户管理</h2>
                 {% if request.user.id %}
                     <a href="{% url 'accounts:info_index' request.user.id %}">我的首页</a>
+                    <a href="{% url 'accounts:messages' request.user.id %}">我的消息</a>
+
 
                     <a href="{% url 'accounts:change_password' %}">修改密码</a>
                     <a href="{% url 'accounts:logout' %}">退出系统</a>
