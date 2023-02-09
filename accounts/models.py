@@ -95,8 +95,13 @@ class Notice(models.Model):
 class Messages(models.Model):
     user_form = models.ForeignKey("UserInfo", related_name='发送者', on_delete=models.CASCADE)
     user_to = models.ForeignKey("UserInfo", related_name='接收者', on_delete=models.CASCADE)
-    content = models.CharField(max_length=500, blank=True, null=True, verbose_name='内容')
-    created = models.DateTimeField(auto_now_add=True, db_index=True, verbose_name='发布时间')
+    created = models.DateTimeField(auto_now_add=True, db_index=True, verbose_name='首次对话时间')
 
     class Meta:
         ordering = ['created']
+
+
+class MessagesDetail(models.Model):
+    messages = models.ForeignKey("Messages", related_name='消息对象表', on_delete=models.CASCADE)
+    content = models.CharField(max_length=500, blank=True, null=True, verbose_name='内容')
+    created = models.DateTimeField(auto_now_add=True, db_index=True, verbose_name='最新一条时间')

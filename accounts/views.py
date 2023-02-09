@@ -1,7 +1,7 @@
 from django.contrib.auth import logout, authenticate, login
 from django.core.exceptions import PermissionDenied
 from django.db.models import Q
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.urls import reverse_lazy
@@ -12,13 +12,9 @@ from django.views.generic import DetailView, ListView, UpdateView
 from accounts import models
 from accounts.forms import LoginForm, UserRegistrationForm, ChangePasswordForm, UpdateEmployer, \
     UploadImageForm, CreateResumeForm, UpdateCandidateForm, CreateJobForm
-from accounts.models import UserInfo, Resume, Job, Contact, Notice, Messages
+from accounts.models import UserInfo, Resume, Job, Contact, Notice, Messages, MessagesDetail
 
 
-# import view_class.user_views
-# import view_class.user_views
-
-# Create your view_class here.
 class Index(ListView):
     model = Resume
 
@@ -105,7 +101,9 @@ def register(request):
 
 
 def change_password(request):
-    if request.method == "GET":  # 此部分是当每次点击侧边导航栏的“修改密码”选项时，显示该界面
+    # 此部分是当每次点击侧边导航栏的“修改密码”选项时，显示该界面
+
+    if request.method == "GET":
         password_form = ChangePasswordForm()
         return render(request, 'accounts/reset_password.html', {'password_form': password_form})
 
@@ -121,33 +119,6 @@ def change_password(request):
                 qs.save()
 
             return redirect(reverse("accounts:login"))
-
-
-#
-# class Index(ListView):
-#     model = Resume
-#
-#     template_name = "accounts/index.html"
-#
-#     slug_field = 'id'
-#     slug_url_kwarg = 'id'
-#
-#     def get_queryset(self):
-#         # user_id = self.request.user.id
-#
-#         # u_qs = UserInfo.objects.filter(id=user_id).first()
-#
-#         r_qs = Resume.objects.all()[:3]
-#
-#         # return r_qs
-#         print(r_qs)
-#         return r_qs
-#
-#     def get_context_data(self, **kwargs):
-#         # 公告栏额外信息
-#         # context['info'] = UserProfile.objects.get(username=username)....
-#
-#         return super(Index, self).get_context_data(**kwargs)
 
 
 class UpdateCandidateView(UpdateView):
@@ -175,7 +146,7 @@ class UploadImageView(View):
         return render(request, 'accounts/update_img.html', {'form': form})
 
     def post(self, request):
-        qs = UserInfo.objects.filter(id=request.user.id).first()
+
         form = UploadImageForm(data=request.POST, files=request.FILES, instance=request.user)
         if form.is_valid():
             print(form.cleaned_data)
@@ -531,6 +502,24 @@ class DeleteContactView(DeleteView):
 #         qs2 = models.Job.objects.all()[3:6]
 #         return render(request, 'accounts/index.html', {'list1': qs1, 'list2': qs2})
 
+# 给我一个ID 还你一个聊天记录
+def get_message_detail(user, pk):
+    print(user)
+    user_to = UserInfo.objects.filter(id=pk).first()
+    message_qs = Messages.objects.update_or_create(user_form=user, user_to=user_to)
+    if message_qs[1]:
+        message_id = message_qs[0].id
+    else:
+        # r_qs = Resume.objects.filter(
+                    # Q(education_major__icontains=wd) | Q(detail__icontains=wd), username_id=user_id).all()
+        message_id = Messages.objects.filter(
+            Q(user_form=user)|Q().all())
+    print(message_qs, message_id, '*' * 10)
+    # return message_id
+    _detail = MessagesDetail.objects.filter(messages_id=message_id).all()
+    return _detail
+
+
 def messages(request, pk=None):
     user_id = request.user.id
     user = UserInfo.objects.get(id=user_id)
@@ -540,20 +529,34 @@ def messages(request, pk=None):
         user_to = UserInfo.objects.get(id=pk)
         if request.method == 'GET':
             if pk != user_id:
-                # UserInfo.objects.filter(user_type='Employer').all()
-                # 查询用户和对方是否私聊过
-                user_form = UserInfo.objects.get(id=user_id)
-                user_to = UserInfo.objects.get(id=pk)
-                create_messages = Messages.objects.create(user_form=user, user_to=user_to, content='')
-
-    # 获取用户所有私聊的对象
-
-    # Messages.objects.filter(user_form=user, user_to=user).all()
-
-    objs = Messages.objects.filter(user_form=user_id).all()
-
-    for obj in objs:
-        obj =obj.user_to_id
-
-    return render(request, 'accounts/message.html', locals())
-    # return HttpResponse('异常')
+                details = get_message_detail(user, pk)
+                return render(request, 'accounts/message.html', locals())
+            else:
+                return render(request, 'accounts/message.html', locals())
+        else:
+            return HttpResponse('异常')
+    #             # UserInfo.objects.filter(user_type='Employer').all()
+    #             # 查询用户和对方是否私聊过
+    #             user_form = UserInfo.objects.get(id=user_id)
+    #             user_to = UserInfo.objects.get(id=pk)
+    #             create_messages = Messages.objects.update_or_create(user_form=user, user_to=user_to)
+    #             if create_messages[1]:
+    #
+    #                 message = '新建会话'
+    #                 # create_messagesDetail = MessagesDetail.objects.create(messages_id=create_messages[0].id,
+    #                 #                                                       content=f'{message}')
+    #
+    #             else:
+    #                 message = '已有会话'
+    #
+    #                 # create_messagesDetail = MessagesDetail.objects.create(messages_id=create_messages[0].id,
+    #                 #                                                       content=f'message')
+    #
+    #     # 获取用户所有私聊的对象
+    #
+    # detail = get_message_detail()
+    # # def post(request):
+    # #
+    # #     return render(request, 'accounts/message.html', locals())
+    #
+    # # return HttpResponse('异常')

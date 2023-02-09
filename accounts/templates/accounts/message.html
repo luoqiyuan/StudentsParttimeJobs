@@ -5,18 +5,49 @@
 </title>
 
 
-
 {% block content %}
     {% include "left-column.html" %}
-    <div class="col-md-8 ">
-        {% for obj in objs %}
-            {{ obj.user_to }}
-        {% endfor %}
-        <div>用户列表{{ obj.id }}</div>
-        <div>发送详情</div>
+
+    <div class="col-md-10 container row">
+
+
+        <div class="col-md-3">
+            <h3>用户列表{{ message }}</h3>
+
+            <ul class="nav nav-pills nav flex-column" role="tablist">
+                {% for obj in objs %}
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="pill" href="#home">
+                            {{ obj.user_form }} ->{{ obj.user_to }}
+                        </a>
+                    </li>
+                {% endfor %}
+
+            </ul>
+        </div>
+        <!-- Tab panes -->
+
+        <div class="tab-content  col-md-6">
+            <h3>发送详情</h3>
+            <ul class="nav nav-pills nav flex-column" role="tablist">
+{#                {% for obj in details %}#}
+{#                    <li class="nav-item">#}
+{#                            <p>{{ obj }}{{ obj }}</p>#}
+{#                        {% for obj_cs  in obj %}#}
+{##}
+{#                                <a class="nav-link active" data-bs-toggle="pill" href="#home">#}
+{#                                    {{ obj_cs }}#}
+{#                                </a>#}
+{##}
+{#                        {% endfor %}#}
+{#                     </li>#}
+{#                {% endfor %}#}
+
+                <li>{{ detail }}</li>
+            </ul>
+        </div>
 
     </div>
-
 
 
 {% endblock %}
