@@ -35,11 +35,20 @@
                     <!-- disabled -->
                     <a class="nav-link" href="{% url 'accounts:register' %}">注册</a>
                 </li>
+             {% if request.user.is_authenticated %}
+                  {% if request.user.is_authenticated %}
                 <li class="nav-item">
-                    {% if request.user.is_authenticated %}
-                        <a class="nav-link" href="{% url 'accounts:info_index' request.user.id %}">我的信息</a>
-                    {% endif %}
+
+                        <a class="nav-link" href="{% url 'accounts:info_index' request.user.id %}">我的首页</a>
+
                 </li>
+                       <li class="nav-item">
+
+                        <a class="nav-link" href="{% url 'accounts:message_list'%}">我的消息</a>
+
+                </li>
+                      {% endif %}
+                {% endif %}
                 <li class="nav-item">
                     <a class="nav-link" href="#">公告</a>
                 </li>

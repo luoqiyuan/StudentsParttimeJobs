@@ -15,11 +15,13 @@
             <h3>用户列表{{ message }}</h3>
 
             <ul class="nav nav-pills nav flex-column" role="tablist">
-                {% for obj in objs %}
+                {% for obj in object_list %}
                     <li class="nav-item">
                         <a class="nav-link active" data-bs-toggle="pill" href="#home">
                             {{ obj.user_form }} ->{{ obj.user_to }}
+                                {{ obj.id }}
                         </a>
+                        <a href="#"></a>
                     </li>
                 {% endfor %}
 

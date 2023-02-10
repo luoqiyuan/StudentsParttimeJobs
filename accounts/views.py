@@ -12,7 +12,7 @@ from django.views.generic import DetailView, ListView, UpdateView
 from accounts import models
 from accounts.forms import LoginForm, UserRegistrationForm, ChangePasswordForm, UpdateEmployer, \
     UploadImageForm, CreateResumeForm, UpdateCandidateForm, CreateJobForm
-from accounts.models import UserInfo, Resume, Job, Contact, Notice, Messages, MessagesDetail
+from accounts.models import UserInfo, Resume, Job, Contact, Notice, Messages
 
 
 class Index(ListView):
@@ -503,60 +503,34 @@ class DeleteContactView(DeleteView):
 #         return render(request, 'accounts/index.html', {'list1': qs1, 'list2': qs2})
 
 # 给我一个ID 还你一个聊天记录
-def get_message_detail(user, pk):
-    print(user)
-    user_to = UserInfo.objects.filter(id=pk).first()
-    message_qs = Messages.objects.update_or_create(user_form=user, user_to=user_to)
-    if message_qs[1]:
-        message_id = message_qs[0].id
+# def get_message_detail(user, pk):
+#     print(user)
+#     user_to = UserInfo.objects.filter(id=pk).first()
+#     message_qs = Messages.objects.update_or_create(user_form=user, user_to=user_to)
+#     if message_qs[1]:
+#         message_id = message_qs[0].id
+#     else:
+#
+#         message_id = Messages.objects.filter(
+#             Q(user_form=user) | Q().all())
+#     print(message_qs, message_id, '*' * 10)
+#
+#     _detail = MessagesDetail.objects.filter(messages_id=message_id).all()
+#     return _detail
+
+
+#
+# (
+#                     Q(education_major__icontains=wd) | Q(detail__icontains=wd), username_id=user_id).all()
+def message_list(request):
+    user = UserInfo.objects.filter(id=request.user.id).first()
+    print(user, type(user))
+    if request.method == 'GET':
+
+        object_list = Messages.objects.filter(user_form=user).all()
+
+        return render(request, 'accounts/list/message_list.html', locals())
+
+
     else:
-        # r_qs = Resume.objects.filter(
-                    # Q(education_major__icontains=wd) | Q(detail__icontains=wd), username_id=user_id).all()
-        message_id = Messages.objects.filter(
-            Q(user_form=user)|Q().all())
-    print(message_qs, message_id, '*' * 10)
-    # return message_id
-    _detail = MessagesDetail.objects.filter(messages_id=message_id).all()
-    return _detail
-
-
-def messages(request, pk=None):
-    user_id = request.user.id
-    user = UserInfo.objects.get(id=user_id)
-    if pk:
-        pk = int(pk)
-
-        user_to = UserInfo.objects.get(id=pk)
-        if request.method == 'GET':
-            if pk != user_id:
-                details = get_message_detail(user, pk)
-                return render(request, 'accounts/message.html', locals())
-            else:
-                return render(request, 'accounts/message.html', locals())
-        else:
-            return HttpResponse('异常')
-    #             # UserInfo.objects.filter(user_type='Employer').all()
-    #             # 查询用户和对方是否私聊过
-    #             user_form = UserInfo.objects.get(id=user_id)
-    #             user_to = UserInfo.objects.get(id=pk)
-    #             create_messages = Messages.objects.update_or_create(user_form=user, user_to=user_to)
-    #             if create_messages[1]:
-    #
-    #                 message = '新建会话'
-    #                 # create_messagesDetail = MessagesDetail.objects.create(messages_id=create_messages[0].id,
-    #                 #                                                       content=f'{message}')
-    #
-    #             else:
-    #                 message = '已有会话'
-    #
-    #                 # create_messagesDetail = MessagesDetail.objects.create(messages_id=create_messages[0].id,
-    #                 #                                                       content=f'message')
-    #
-    #     # 获取用户所有私聊的对象
-    #
-    # detail = get_message_detail()
-    # # def post(request):
-    # #
-    # #     return render(request, 'accounts/message.html', locals())
-    #
-    # # return HttpResponse('异常')
+        return HttpResponse('异常')
