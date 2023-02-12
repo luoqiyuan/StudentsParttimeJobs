@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}消息详情{% endblock %}
+</title>
+
+
+{% block content %}
+    {% include "left-column.html" %}
+
+    <div class="col-md-7 container row" style="overflow: scroll">
+
+
+        <div class="col-md-7 container-fluid bg-secondary ">
+
+            <div class="alert alert-success" style="text-align: center">
+                <strong>{{ user_to.company }}{{ user_to.nickname }}</strong>
+            </div>
+            <ul class="nav nav-pills nav flex-column" role="tablist">
+                {% for obj in object_list %}
+                    {% if obj.forward %}
+                        <li class="nav-item lr ">
+                            <p class="text-muted" style="font-size: 8px">
+
+                                {{ obj.created }}
+
+                            </p>
+                            <p>
+
+                                {{ obj.content }}
+                            </p>
+
+
+                        </li>
+                    {% else %}
+                        <li class="nav-item lf">
+                            <p class="text-muted" style="font-size: 8px">
+
+                                {{ obj.created }}
+
+                            </p>
+
+                            <p>
+                                {{ user_to.company }}{{ user_to.nickname }}:
+
+
+                            </p>
+
+                            <p class="content_p">
+                                {{ obj.content }}
+                            </p>
+
+                        </li>
+                    {% endif %}
+
+                {% endfor %}
+
+            </ul>
+            <form action='{% url 'accounts:message_detail' user_to.id %}' method="post" class="lr"
+                  style="background: whitesmoke">
+                {% csrf_token %}
+                {#                <input type="text" name="">#}
+                <textarea name="message" id="message" cols="40" rows="3" class="form-control"
+                          placeholder="请输入..."></textarea>
+                <input class="form-control" type="submit" value="发送" onclick="javascript:location.reload(2);">
+            </form>
+        </div>
+        <!-- Tab panes -->
+
+
+    </div>
+
+    <style>
+        .lf {
+            float: left;
+            background: wheat;
+            margin: 4px;
+            border-radius: 2px;
+
+        }
+
+        .lf p {
+            margin-left: 10px;
+        }
+
+        .content_p {
+            padding-left: 50px;
+        }
+
+        .lr {
+            width: auto;
+            text-align: right;
+            float: right;
+            background: #66ff66;
+        {#color: whitesmoke;#} margin: 4px;
+            border-radius: 5px;
+        }
+
+        p {
+            padding: 2px;
+        }
+
+        .lr p {
+            margin-right: 10px;
+        }
+    </style>
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
+{% endblock %}
+{% block js %}
+
+    <script type="text/javascript">
+        // 防止该表单刷新重复提交问题
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+
+    </script>
+{% endblock %}

@@ -11,8 +11,8 @@ from django.views.generic import DetailView, ListView, UpdateView
 
 from accounts import models
 from accounts.forms import LoginForm, UserRegistrationForm, ChangePasswordForm, UpdateEmployer, \
-    UploadImageForm, CreateResumeForm, UpdateCandidateForm, CreateJobForm
-from accounts.models import UserInfo, Resume, Job, Contact, Notice, Messages
+    UploadImageForm, CreateResumeForm, UpdateCandidateForm, CreateJobForm, AddMessage
+from accounts.models import UserInfo, Resume, Job, Contact, Notice, Messages, MessagesDetail
 
 
 class Index(ListView):
@@ -503,34 +503,84 @@ class DeleteContactView(DeleteView):
 #         return render(request, 'accounts/index.html', {'list1': qs1, 'list2': qs2})
 
 # 给我一个ID 还你一个聊天记录
-# def get_message_detail(user, pk):
-#     print(user)
-#     user_to = UserInfo.objects.filter(id=pk).first()
-#     message_qs = Messages.objects.update_or_create(user_form=user, user_to=user_to)
-#     if message_qs[1]:
-#         message_id = message_qs[0].id
-#     else:
-#
-#         message_id = Messages.objects.filter(
-#             Q(user_form=user) | Q().all())
-#     print(message_qs, message_id, '*' * 10)
-#
-#     _detail = MessagesDetail.objects.filter(messages_id=message_id).all()
-#     return _detail
+def message_detail(request, id):
+    user_form = UserInfo.objects.filter(id=request.user.id).first()
+    user_to = UserInfo.objects.filter(id=id).first()
+
+    message_qs = Messages.objects.update_or_create(user_form=user_form, user_to=user_to)
+    if message_qs[1]:
+        messages_id = message_qs[0].id
+    else:
+
+        messages_id = Messages.objects.filter(user_to=id).first().id
+
+    def get_detail(user_id, user2_id):
+
+        user = UserInfo.objects.get(id=user_id)
+        user2 = UserInfo.objects.get(id=user2_id)
+
+        # 双方对话分为 a->b 和 b->a
+        user_qs = Messages.objects.filter(user_form_id=user, user_to_id=user2).first()
+        user_to_qs = Messages.objects.filter(user_form_id=user2, user_to_id=user).first()
+
+        # 这个是备用 如果双方对话没有创建则创建一个 刷新后可以获取
+        # m1 = Messages.objects.get_or_create(user_form=user, user_to=user2)
+        # m2 = Messages.objects.get_or_create(user_form=user2, user_to=user)
+        # 获取双方对话
+        user_detail = MessagesDetail.objects.filter(messages_id=user_qs.id).all()
+        user_to_detail = MessagesDetail.objects.filter(messages_id=user_to_qs.id).all()
+        # 合并对话按照时间排序 筛选字段并转为lists
+        messages_all_qs = user_to_detail.union(user_detail).order_by('created')
+        messages_list = list(messages_all_qs.values('messages_id', 'content', 'created'))
+        # 根据信息ID与方向匹配 新建方向字段 写入字典内用于模版判断方向
+
+        for i in messages_list:
+
+            if i['messages_id'] == user_qs.id:
+                i.update({'forward': True})
+            else:
+                i.update({'forward': False})
+
+        return messages_list
+
+    object_list = get_detail(user_form.id, user_to.id)
+    if request.method == 'POST':
+
+        MessagesDetail.objects.create(messages_id=messages_id, content=request.POST.get('message'))
+
+        return render(request, 'accounts/detail/message_detail.html', locals())
+
+    else:
+
+        return render(request, 'accounts/detail/message_detail.html', locals())
 
 
-#
-# (
-#                     Q(education_major__icontains=wd) | Q(detail__icontains=wd), username_id=user_id).all()
 def message_list(request):
     user = UserInfo.objects.filter(id=request.user.id).first()
     print(user, type(user))
     if request.method == 'GET':
 
-        object_list = Messages.objects.filter(user_form=user).all()
+        object_list = Messages.objects.filter(user_form=user).all().order_by('-created')
 
         return render(request, 'accounts/list/message_list.html', locals())
 
-
     else:
         return HttpResponse('异常')
+
+
+def add_message(request, id):
+    if request.method == 'GET':
+        user_form = UserInfo.objects.get(id=request.user.id)
+        user_to = UserInfo.objects.get(id=id)
+        m1 = Messages.objects.get_or_create(user_form=user_form, user_to=user_to)
+
+        m2 = Messages.objects.get_or_create(user_form=user_to, user_to=user_form)
+        print(m1, m2)
+        return redirect(reverse('accounts:message_list'))
+
+# def add_message_detail(request,messages_id):
+#     if request.method == 'POST':
+#
+#         MessagesDetail.objects.create(messages_id=messages_id, content=request.POST.get('message'))
+#
+#         return redirect(reverse('accounts:message_detail' messages_id))

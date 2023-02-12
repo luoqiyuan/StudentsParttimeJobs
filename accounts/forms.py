@@ -1,6 +1,6 @@
 from django import forms
 
-from accounts.models import UserInfo, Resume, Job
+from accounts.models import UserInfo, Resume, Job, MessagesDetail
 
 
 class LoginForm(forms.Form):
@@ -73,7 +73,7 @@ class CreateResumeForm(forms.ModelForm):
         widgets = {
             'username': forms.HiddenInput()
         }
-        exclude = (['is_active',])
+        exclude = (['is_active', ])
 
 
 class CreateJobForm(forms.ModelForm):
@@ -89,7 +89,8 @@ class CreateJobForm(forms.ModelForm):
         model = Job
         fields = "__all__"
         widgets = {
-            'employer': forms.HiddenInput()
+            'employer': forms.HiddenInput(),
+            'state': forms.HiddenInput()
         }
 
 
@@ -165,3 +166,9 @@ class UploadImageForm(forms.ModelForm):
 class ChangePasswordForm(forms.Form):
     new_password = forms.CharField(widget=forms.PasswordInput(), label='输入新的密码')
     password2 = forms.CharField(widget=forms.PasswordInput(), label='重新输入密码')
+
+
+class AddMessage(forms.Form):
+    class Meta:
+        model = MessagesDetail
+        fields = '__all__'

@@ -61,9 +61,10 @@ class Job(models.Model):
     content = models.CharField(max_length=250, blank=True, verbose_name='工作内容')
     salary = models.CharField(max_length=250, blank=True, verbose_name='薪资')
     requirement = models.CharField(max_length=250, blank=True, verbose_name='岗位要求')
+    state = models.BooleanField(default=True, verbose_name='审核状态', blank=True)
 
     class Meta:
-        ordering = ['employer']
+        ordering = ['-state']
 
 
 # 武汉盛青靖达信息咨询有限公司  公司性质  公司规模 公司地址 企业邮箱 公司官网 招聘职位 关键字 职位描述 工作内容 岗位要求
@@ -99,6 +100,8 @@ class Messages(models.Model):
 
     class Meta:
         ordering = ['created']
+        # 联合唯一
+        constraints = [models.UniqueConstraint(fields=['user_form', 'user_to'], name='unique_attention')]
 
 
 class MessagesDetail(models.Model):

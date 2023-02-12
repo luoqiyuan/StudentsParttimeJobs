@@ -35,7 +35,8 @@ urlpatterns = [
     path('resume_send/', views.resume_send, name='resume_send'),
 
     path('message_list/', views.message_list, name='message_list'),
-    # re_path(r'^message/(\d*)$', views.messages_detail, name='messages_detail'),
+    path('message_detail/<int:id>/', views.message_detail, name='message_detail'),
+    path('add_message/<int:id>/', views.add_message, name='add_message'),
 
     # 管理员
     path('manager_candidate_list/', views.ManageCandidateList.as_view(), name='manager_candidate_list'),

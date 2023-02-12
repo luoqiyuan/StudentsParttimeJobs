@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 <title>
-    {% block title %}用户详情{% endblock %}
+    {% block title %}招聘详情{% endblock %}
 </title>
 
 
@@ -31,21 +31,17 @@
             {% if request.user.user_type == 'Candidate' %}
                 {% csrf_token %}
                 <button class="sends">投递</button>
-                <a href="{% url 'accounts:messages' object.employer_id%}" class="btn btn-info">私信</a>
+                <a href="{% url 'accounts:add_message' object.employer_id %}" class="btn btn-info">私信</a>
             {% elif request.user.user_type == 'Employer' %}
                 <button id="edit">编辑</button>
+            {% elif request.user.user_type == 'Manager' %}
+                {{ object.state }}
+                <button id="edit">审核</button>
 
             {% endif %}
 
 
 
-            {% if request.user.user_type == 'Candidate' %}
-                {% csrf_token %}
-
-            {% elif request.user.user_type == 'Employer' %}
-                <button id="edit">编辑</button>
-
-            {% endif %}
 
 
             <hr/>

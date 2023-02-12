@@ -1,27 +1,37 @@
 {% extends "base.html" %}
 {% load static %}
 <title>
-    {% block title %}用户详情{% endblock %}
+    {% block title %}消息列表{% endblock %}
 </title>
 
 
 {% block content %}
     {% include "left-column.html" %}
 
-    <div class="col-md-10 container row">
+    <div class="col-md-7 container row container-fluid bg-secondary" style="overflow: scroll">
 
 
-        <div class="col-md-3">
-            <h3>用户列表{{ message }}</h3>
+        <div class="col-md-7"style="text-align: center">
+            <div class="alert alert-success" style="text-align: center">
+                <strong>消息列表</strong>
+            </div>
 
             <ul class="nav nav-pills nav flex-column" role="tablist">
                 {% for obj in object_list %}
                     <li class="nav-item">
-                        <a class="nav-link active" data-bs-toggle="pill" href="#home">
-                            {{ obj.user_form }} ->{{ obj.user_to }}
-                                {{ obj.id }}
-                        </a>
-                        <a href="#"></a>
+
+                        <p style="font-size: 14px;text-align:left;margin: 6px;background: darkseagreen">
+                            <img src="/media/{{ obj.user_to.image|default:'default' }}" width="40" height="60"
+                     style="z-index: 100"/>
+                            <a class="btn btn-default"
+                               href="{% url 'accounts:message_detail' obj.user_to_id %}">
+                                {{ obj.user_to }}
+                                {{ obj.user_to.company }}{{ obj.user_to.nickname }}
+
+                            </a>
+                        </p>
+
+
                     </li>
                 {% endfor %}
 
@@ -29,25 +39,6 @@
         </div>
         <!-- Tab panes -->
 
-        <div class="tab-content  col-md-6">
-            <h3>发送详情</h3>
-            <ul class="nav nav-pills nav flex-column" role="tablist">
-{#                {% for obj in details %}#}
-{#                    <li class="nav-item">#}
-{#                            <p>{{ obj }}{{ obj }}</p>#}
-{#                        {% for obj_cs  in obj %}#}
-{##}
-{#                                <a class="nav-link active" data-bs-toggle="pill" href="#home">#}
-{#                                    {{ obj_cs }}#}
-{#                                </a>#}
-{##}
-{#                        {% endfor %}#}
-{#                     </li>#}
-{#                {% endfor %}#}
-
-                <li>{{ detail }}</li>
-            </ul>
-        </div>
 
     </div>
 

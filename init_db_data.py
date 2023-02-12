@@ -1,6 +1,7 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+# 初始化数据以及部分测试
+
 import os
+
 import random
 
 import django
@@ -15,7 +16,6 @@ from faker import Factory, Faker
 fake = Factory.create('zh_CN')
 
 
-# 'company'" '盟新信息有限公司',
 def init_candidate_data(amount=50):
     for i in range(amount):
         fk = Faker(locale="zh-CN")
@@ -73,12 +73,7 @@ def init_job_data(amount=30):
         print(new_resume)
 
 
-def t1():
-    user_id = 5
-    u_qs = UserInfo.objects.filter(id=user_id).first()
 
-    r_qs = Job.objects.filter(employer_id=u_qs).all()
-    print(r_qs)
 
 
 # def del_user():

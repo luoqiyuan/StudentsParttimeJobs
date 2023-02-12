@@ -83,6 +83,7 @@
                         <div class="card-body">
                             <h5 class="card-title">title:{{ obj.title }}</h5>
                             <p class="card-text">{{ obj.requirement }}</p>
+                            <p class="card-text">{{ obj.state|default:"nothing" }}</p>
                         </div>
                         <div class="card-footer">
                             <small class="text-muted">薪资:{{ obj.salary }}</small>
