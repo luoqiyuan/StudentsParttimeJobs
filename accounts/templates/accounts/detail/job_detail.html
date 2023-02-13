@@ -19,11 +19,11 @@
                 <img src="/media/{{ object.employer.image }}" width="150" height="200" style="z-index: 100"
                      alt="{{ object.employer }}"/>
 
-                <p>id{{ object.id }} </p>
+                <p>{{ object.employer }} </p>
                 <p>招聘标题: {{ object.title }}</p>
                 <p>企业名称：{{ object.employer }}</p>
                 <p>薪资： {{ object.salary }}</p>
-                <span style="display: inline">工作要求：{{ object.requirement }}</span>
+                <div style="width: 550px;height: auto">工作要求：{{ object.requirement }}</div>
 
 
             </section>
@@ -36,15 +36,8 @@
                 <button id="edit">编辑</button>
             {% elif request.user.user_type == 'Manager' %}
                 {{ object.state }}
-                <button id="edit">审核</button>
-
             {% endif %}
 
-
-
-
-
-            <hr/>
         </article>
     </div>
 

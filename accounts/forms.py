@@ -3,6 +3,8 @@ from django import forms
 from accounts.models import UserInfo, Resume, Job, MessagesDetail
 
 
+# ---------------------------------BASE FORM---------------------------------------------
+
 class LoginForm(forms.Form):
     username = forms.CharField(min_length=4, label="姓名",
                                error_messages={"required": "该字段不能为空!"},
@@ -15,14 +17,17 @@ class LoginForm(forms.Form):
     #     widget=forms.RadioSelect()
     # )
 
-    user_type = forms.ChoiceField(widget=forms.RadioSelect(), label='用户类型',
-                                  choices=(('Candidate', '求职者'), ('Employer', '企业'), ('Manage', '管理员')),
+    user_type = forms.ChoiceField(widget=forms.RadioSelect(),
+                                  label='',
+                                  choices=(('Candidate', '求职者'), ('Employer', '企业'),
+                                           # ('Manage', '管理员')
+                                           ),
                                   initial='Candidate',
 
                                   )
-    widgets = {
-        'username': forms.TextInput(attrs={'class': 'ssss'}),
-    }
+    # widgets = {
+    #     'username': forms.TextInput(attrs={'class': 'ssss'}),
+    # }
 
     # def __init__(self, *args, **kwargs):
     #     super().__init__(*args, **kwargs)
@@ -43,8 +48,8 @@ class UserRegistrationForm(forms.ModelForm):
     phone = forms.CharField(label='手机号码',
                             )
     email = forms.EmailField(label='Email')
-    user_type = forms.ChoiceField(widget=forms.RadioSelect(), label='用户类型',
-                                  choices=(('Candidate', '求职者'), ('Employer', '企业'), ('Manage', '管理员')),
+    user_type = forms.ChoiceField(widget=forms.RadioSelect(), label='',
+                                  choices=(('Candidate', '求职者'), ('Employer', '企业')),
 
                                   )
 
@@ -57,6 +62,20 @@ class UserRegistrationForm(forms.ModelForm):
         if cd['password'] != cd['password2']:
             raise forms.ValidationError('两次密码不一致！')
         return cd['password2']
+
+
+class ChangePasswordForm(forms.Form):
+    new_password = forms.CharField(widget=forms.PasswordInput(), label='输入新的密码')
+    password2 = forms.CharField(widget=forms.PasswordInput(), label='重新输入密码')
+
+
+class AddMessage(forms.Form):
+    class Meta:
+        model = MessagesDetail
+        fields = '__all__'
+
+
+# -----------------------------END BASE FORM----------------------------------------------
 
 
 class CreateResumeForm(forms.ModelForm):
@@ -92,6 +111,20 @@ class CreateJobForm(forms.ModelForm):
             'employer': forms.HiddenInput(),
             'state': forms.HiddenInput()
         }
+
+
+# -------------------------------------------------------------------------------------------
+# 修改 用户头像
+class UploadImageForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for name, field in self.fields.items():
+            field.widget.attrs = {"class": "form-control"}
+
+    class Meta:
+        model = UserInfo
+        fields = ["image"]
 
 
 class UpdateCandidateForm(forms.ModelForm):
@@ -150,8 +183,8 @@ class UpdateResume(forms.ModelForm):
         fields = '__all__'
 
 
-# 修改 用户头像
-class UploadImageForm(forms.ModelForm):
+# -------------------------------------------------------------------------------------------
+class ManagerUpdateResume(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -159,16 +192,5 @@ class UploadImageForm(forms.ModelForm):
             field.widget.attrs = {"class": "form-control"}
 
     class Meta:
-        model = UserInfo
-        fields = ["image"]
-
-
-class ChangePasswordForm(forms.Form):
-    new_password = forms.CharField(widget=forms.PasswordInput(), label='输入新的密码')
-    password2 = forms.CharField(widget=forms.PasswordInput(), label='重新输入密码')
-
-
-class AddMessage(forms.Form):
-    class Meta:
-        model = MessagesDetail
+        model = Resume
         fields = '__all__'

@@ -1,19 +1,17 @@
-# 初始化数据以及部分测试
-
 import os
-
 import random
 
 import django
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'StudentsParttimeJobs.settings')
-
 django.setup()
 from accounts.models import UserInfo, Resume, Job
-
 from faker import Factory, Faker
 
 fake = Factory.create('zh_CN')
+
+# ----------------------初始化数据以及部分测试----------------------------------
+
 
 
 def init_candidate_data(amount=50):
@@ -65,15 +63,14 @@ def init_job_data(amount=30):
 
     for i in range(0, amount):
         fk = Faker(locale="zh-CN")
-        title = f'{i}: 招聘标题{amount}'
+        title = f'{i}: 招聘标题{i}'
+        status = random.choice(['Auditing', 'Pass', 'Failed'])
         salary = random.choice([5000, 10000, 7000])
         requirement = fk.paragraphs()
         employer = user_qs
-        new_resume = Job.objects.create(title=title, salary=salary, requirement=requirement, employer=employer)
+        new_resume = Job.objects.create(title=title, salary=salary, requirement=requirement, employer=employer,
+                                        status=status)
         print(new_resume)
-
-
-
 
 
 # def del_user():

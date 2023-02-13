@@ -1,0 +1,163 @@
+from django.core.exceptions import PermissionDenied
+from django.http import JsonResponse
+from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views import View
+from django.views.generic import UpdateView
+
+from accounts.forms import UpdateEmployer, \
+    UploadImageForm, UpdateCandidateForm
+from accounts.models import UserInfo, Resume, Job
+
+
+class UpdateCandidateView(UpdateView):
+    form_class = UpdateCandidateForm
+    model = UserInfo
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super(UpdateCandidateView, self).get_object(*args, **kwargs)
+
+        if obj != self.request.user:
+            raise PermissionDenied()  # or Http404
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:candidate', kwargs={'id': self.kwargs['id']})
+
+
+class UploadImageView(View):
+    def get(self, request):
+        form = UploadImageView()
+        return render(request, 'accounts/update_img.html', {'form': form})
+
+    def post(self, request):
+
+        form = UploadImageForm(data=request.POST, files=request.FILES, instance=request.user)
+        if form.is_valid():
+            print(form.cleaned_data)
+            form.save()
+            return JsonResponse({"status": "success"})
+        else:
+            return JsonResponse({"status": "fail"})
+
+
+class UpdateEmployerView(UpdateView):
+    model = UserInfo
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    form_class = UpdateEmployer
+
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        print(obj, type(obj))
+        if obj != self.request.user:
+            raise PermissionDenied()  # or Http404
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:update_employer', kwargs={'id': self.kwargs['id']})
+
+
+class JobUpdateView(UpdateView):
+    model = Job
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = ['employer', 'title', 'content', 'salary', 'requirement']
+
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class ResumeUpdateView(UpdateView):
+    form_class = UpdateCandidateForm
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = '__all__'
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class ManageEmployerUpdateView(UpdateView):
+    model = UserInfo
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = '__all__'
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class ManageResumeUpdateView(UpdateView):
+    model = Resume
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class ManageJobUpdateView(UpdateView):
+    model = Job
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = '__all__'
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')
+
+
+class ManageCandidateUpdateView(UpdateView):
+    model = UserInfo
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = ['username']
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:index')

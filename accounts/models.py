@@ -61,10 +61,15 @@ class Job(models.Model):
     content = models.CharField(max_length=250, blank=True, verbose_name='工作内容')
     salary = models.CharField(max_length=250, blank=True, verbose_name='薪资')
     requirement = models.CharField(max_length=250, blank=True, verbose_name='岗位要求')
-    state = models.BooleanField(default=True, verbose_name='审核状态', blank=True)
+    status = models.CharField(
+        choices=(('Pass', '通过'), ('Auditing', '审核中'), ('Failed', '未通过')),
+        max_length=50, default='Auditing',
+        verbose_name='审核状态',
+
+    )
 
     class Meta:
-        ordering = ['-state']
+        ordering = ['salary']
 
 
 # 武汉盛青靖达信息咨询有限公司  公司性质  公司规模 公司地址 企业邮箱 公司官网 招聘职位 关键字 职位描述 工作内容 岗位要求

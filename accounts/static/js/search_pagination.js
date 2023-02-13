@@ -18,6 +18,6 @@ $(document).ready(function () {
 
     for (var i = 0; i < pages.length; i++) {
         pages[i].href += url;
-        console.log(pages[i].href, i, 'ffff')
+        // console.log(pages[i].href, i, 'ffff')
     }
 });

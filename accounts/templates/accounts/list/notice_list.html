@@ -12,7 +12,7 @@
 
     <!-- list -->
     <div class="col-md-9 ">
-        {% include "accounts/search/job.html" %}
+{#        {% include "accounts/search/notice.html" %}#}
 
         <div class="providerTable table-hover table-bordereds bg-info-op"
              style="position: relative;top: 40px;width:100%;">
@@ -22,7 +22,7 @@
                 <div class="shows row">
                     <div class="imgs col-2">
 
-                        <a href="{% url 'accounts:job_detail' object.id %}">
+                        <a href="{% url 'accounts:notice_detail' object.id %}">
 
                             <img src="/media/user_img/{{ user.image }}.jpg" alt="{{ object.title }}"
                                  style=" display:none;width: 110px"
@@ -33,7 +33,7 @@
 
 
                             <p style="color: rgb(23, 141, 208);">
-                                <a href="{% url 'accounts:job_detail' object.id %}">{{ object.title }}</a>&ensp;
+                                <a href="{% url 'accounts:notice_detail' object.id %}">{{ object.title }}</a>&ensp;
                                  企业名称：{{ object.employer.company }}
                                 薪资:{{ object.salary }} {{ object.content }}
                             </p>
@@ -48,10 +48,11 @@
 
                         </div>
                         <p class="btn_set">
-                            <a href="{% url 'accounts:job_detail' object.id %}">详情</a>
+                            <a href="{% url 'accounts:notice_detail' object.id %}">详情</a>
                             {% if request.user.user_type == 'Manager' %}
-                                <a href="{% url 'accounts:manage_job_update' object.id %}">编辑</a>
-                                <a href="{% url 'accounts:delete_job' object.id %}">删除</a>
+{#                                公告具有时效性 没有必要编辑了#}
+{#                                <a href="{% url 'accounts:manage_notice_update' object.id %}">编辑</a>#}
+                                <a href="{% url 'accounts:delete_notice' object.id %}">删除</a>
                             {% endif %}
 
 

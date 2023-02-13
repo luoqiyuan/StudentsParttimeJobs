@@ -29,7 +29,7 @@ function handleClick(element) {
     dialog_wrapper.style.display = 'block'
 
 
-    console.log(123)
+
 }
 
 function closeDialog() {
@@ -40,7 +40,7 @@ function closeDialog() {
     dialog_wrapper.style.display = 'none'
     let dialog = document.querySelector(".dialog_wrapper");
     // dialog.remove(1);
-    console.log(1234)
+
 }
 
 function message(args) {
@@ -75,24 +75,3 @@ $(document).ready(function () {
 });
 
 
-$(document).ready(function () {
-    var urls = window.location.href;
-    var params = urls.split('?');
-    var param_list = params[1].split('&');
-    var url = '';
-    for (var i = 0; i < param_list.length; i++) {
-        if (param_list[i].indexOf('page') == 0) {
-            continue;
-        } else {
-            url += '&' + param_list[i];
-        }
-    }
-
-
-    var pages = document.querySelectorAll(".pagination a");
-
-    for (var i = 0; i < pages.length; i++) {
-        pages[i].href += url;
-        console.log(pages[i].href, i, 'ffff')
-    }
-});
