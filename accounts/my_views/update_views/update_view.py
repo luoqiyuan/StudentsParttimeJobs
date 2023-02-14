@@ -7,7 +7,7 @@ from django.views.generic import UpdateView
 
 from accounts.forms import UpdateEmployer, \
     UploadImageForm, UpdateCandidateForm
-from accounts.models import UserInfo, Resume, Job
+from accounts.models import UserInfo, Resume, Job, Notice
 
 
 class UpdateCandidateView(UpdateView):
@@ -161,3 +161,21 @@ class ManageCandidateUpdateView(UpdateView):
 
     def get_success_url(self):
         return reverse_lazy('accounts:index')
+
+
+class UpdateNotice(UpdateView):
+    # form_class = UpdateCandidateForm
+    model = Notice
+    slug_field = 'id'  # 需要查询的字段
+    slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
+    template_name = "accounts/update.html"
+    fields = ['title', 'content']
+
+    # fields = '__all__'
+    # 限制修改权限
+    def get_object(self, *args, **kwargs):
+        obj = super().get_object(*args, **kwargs)
+        return obj
+
+    def get_success_url(self):
+        return reverse_lazy('accounts:manager_notice_list')

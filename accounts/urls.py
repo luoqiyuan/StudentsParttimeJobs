@@ -60,8 +60,12 @@ urlpatterns = [
 
     path('manager_resume_list/', list_view.ResumeList.as_view(), name='manager_resume_list'),
     path('manage_resume_update/<int:id>/', update_view.ManageResumeUpdateView.as_view(), name='manage_resume_update'),
+
+    # 公告栏
     path('notice_detail/<int:id>/', detail_view.NoticeDetail.as_view(), name='notice_detail'),
     path('manager_notice_list/', list_view.NoticeList.as_view(), name='manager_notice_list'),
+    path('manager_create_notice/', create_view.CreateNotice.as_view(), name='manager_create_notice'),
+    path('manager_update_notice/<int:id>/', update_view.UpdateNotice.as_view(), name='manager_update_notice'),
 
     path('manager_job_list/', list_view.JobList.as_view(), name='manager_job_list'),
     path('manage_job_update/<int:id>/', update_view.ManageJobUpdateView.as_view(), name='manage_job_update'),

@@ -9,9 +9,14 @@ from accounts.models import UserInfo, Notice
 
 def index(request):
     if request.method == 'GET':
-        qs1 = models.Job.objects.all()[:3]
-        qs2 = models.Job.objects.all()[3:6]
-        notice_rqs = Notice.objects.all()[:4]
+        qs1 = models.Job.objects.filter(status='Pass').order_by('-id')[:3]
+        qs2 = models.Job.objects.filter(status='Pass').order_by('-id')[3:6]
+        qs2_imgs = []
+        for qs in qs2:
+            qs2_imgs.append(UserInfo.objects.get(id=qs.employer_id).image)
+
+        notice_rqs = Notice.objects.all().order_by('-id')[:4]
+
         return render(request, 'accounts/index.html', {'list1': qs1, 'list2': qs2, 'notice_list': notice_rqs})
 
 

@@ -12,7 +12,7 @@
 
     <!-- list -->
     <div class="col-md-9 ">
-{#        {% include "accounts/search/notice.html" %}#}
+        {#        {% include "accounts/search/notice.html" %}#}
 
         <div class="providerTable table-hover table-bordereds bg-info-op"
              style="position: relative;top: 40px;width:100%;">
@@ -34,14 +34,14 @@
 
                             <p style="color: rgb(23, 141, 208);">
                                 <a href="{% url 'accounts:notice_detail' object.id %}">{{ object.title }}</a>&ensp;
-                                 企业名称：{{ object.employer.company }}
-                                薪资:{{ object.salary }} {{ object.content }}
+                                {{ object.title }}
                             </p>
                             <div class=" media_scretch text-justify" style="font-size: 13px;text-overflow: ellipsis;
     overflow: hidden;
     white-space: normal;">
-                                <strong>简介:</strong>&ensp;
-                                {{ object.requirement }}
+
+
+                                {{ object.content }}
 
                             </div>
 
@@ -50,8 +50,7 @@
                         <p class="btn_set">
                             <a href="{% url 'accounts:notice_detail' object.id %}">详情</a>
                             {% if request.user.user_type == 'Manager' %}
-{#                                公告具有时效性 没有必要编辑了#}
-{#                                <a href="{% url 'accounts:manage_notice_update' object.id %}">编辑</a>#}
+                                <a href="{% url 'accounts:manager_update_notice' object.id %}">编辑</a>
                                 <a href="{% url 'accounts:delete_notice' object.id %}">删除</a>
                             {% endif %}
 

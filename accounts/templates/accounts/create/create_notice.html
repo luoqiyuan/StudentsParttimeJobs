@@ -12,7 +12,7 @@
 
         <article style="border-radius: 2%;">
 
-            <form action='{% url 'accounts:create_job' %}' method="post">
+            <form action='{% url 'accounts:manager_create_notice' %}' method="post">
                 {% csrf_token %}
                 {{ form.as_p }}
                 <p>

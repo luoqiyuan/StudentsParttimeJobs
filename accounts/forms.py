@@ -107,6 +107,7 @@ class CreateJobForm(forms.ModelForm):
     class Meta:
         model = Job
         fields = "__all__"
+        exclude=['status']
         widgets = {
             'employer': forms.HiddenInput(),
             'state': forms.HiddenInput()
