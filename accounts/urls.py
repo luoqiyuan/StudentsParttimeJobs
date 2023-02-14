@@ -42,9 +42,13 @@ urlpatterns = [
 
     path('update_job/<int:id>/', update_view.JobUpdateView.as_view(), name='update_job'),
     path('update_resume/<int:id>/', update_view.ResumeUpdateView.as_view(), name='update_resume'),
-    # 投递简历
-    path('resume_send/', views.resume_send, name='resume_send'),
 
+    # 投递简历
+    path('send_resume/', views.resume_send, name='send_resume'),
+    path('send_list/', views.send_list, name='send_list'),
+    path('delete_send/<int:pk>/', views.DeleteSendView.as_view(), name='delete_send'),
+
+    # 消息
     path('message_list/', views.message_list, name='message_list'),
     path('message_detail/<int:id>/', views.message_detail, name='message_detail'),
     path('add_message/<int:id>/', views.add_message, name='add_message'),

@@ -18,13 +18,13 @@
 
         {% if paginator.num_pages == 1 %}
             <li class="page-item active">
-                <a class="page-link" href="?page=1">
-                    1</a>
+                <a class="page-link" href="?page=1">1
+                </a>
             </li>
         {% else %}
             <li class="page-item active">
                 <a class="page-link" href="?page={{ page_obj.number }}">
-                    {{ page_obj.number }}</a>
+                    {{ page_obj.number|default:'1' }}</a>
             </li>
         {% endif %}
         <!-- <li>{{page_obj.number}}/{{page_obj.paginator.num_pages}}</li> -->
@@ -39,7 +39,8 @@
             <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">下一页</a></li>
 
         {% endif %}
-        <li><a class="page-link" href="#">共{{ paginator.num_pages }}页 </a></li>
+
+        <li><a class="page-link" href="#">共{{ paginator.num_pages |default:'1' }}页 </a></li>
 
     </ul>
     <script src="{% static 'js/search_pagination.js' %}">

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}message{% endblock %}
+{% block content %}
+    <div class="col-md-12 container row">
+        <div>
+
+        </div>
+        <h1 class="text-center">{{ message }}<a href="{% url 'accounts:job_detail' job_id %}">点我返回</a></h1>
+        <a href="#" onclick="javascript:history.back(-1);">返回到上一页</a>
+        <a href="{% url 'accounts:index' %}">返回首页</a>
+
+    </div>
+{% endblock %}

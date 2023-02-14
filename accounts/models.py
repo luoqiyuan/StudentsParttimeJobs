@@ -81,10 +81,13 @@ class Contact(models.Model):
     created = models.DateTimeField(auto_now_add=True, db_index=True)
 
     def __str__(self):
-        return f'{{self.created}}: {{user_from_resume}}投递给了{{user_to_job }}'
+        return f'{self.created}:{self.user_from_resume.education_major}投递给了{self.user_to_job.title}'
 
     class Meta:
         ordering = ['created']
+        # 联合唯一
+        # constraints = [
+        #     models.UniqueConstraint(fields=['user_from_resume', 'user_to_job'], name='unique_attention_contact')]
 
 
 # 公告栏

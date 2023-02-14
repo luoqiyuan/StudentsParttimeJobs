@@ -36,7 +36,10 @@
 
             </section>
             <hr/>
-            <a href="{% url 'accounts:add_message' object.username_id %}" class="btn btn-info">私信</a>
+            {% if request.user.user_type != 'Candidate' %}
+                <a href="{% url 'accounts:add_message' object.username_id %}" class="btn btn-info">私信</a>
+
+            {% endif %}
         </article>
     </div>
 

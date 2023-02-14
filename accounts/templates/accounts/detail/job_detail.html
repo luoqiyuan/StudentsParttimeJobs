@@ -28,10 +28,35 @@
 
             </section>
             <hr/>
+
             {% if request.user.user_type == 'Candidate' %}
-                {% csrf_token %}
-                <button class="sends">投递</button>
-                <a href="{% url 'accounts:add_message' object.employer_id %}" class="btn btn-info">私信</a>
+                <section class="bio" style="margin-left: 600px">
+                    <a href="{% url 'accounts:add_message' object.employer_id %}" class="btn btn-info">私信商家</a>
+                </section>
+                <hr>
+
+                <form action="{% url 'accounts:send_resume' %}" method="post">
+                    {% csrf_token %}
+
+                    <label for="resume_id">
+                        请选择简历:
+                        <select class="selected" name="resume_id">
+
+                            {% for resume in resumes %}
+                                <option value="{{ resume.id }}"
+                                        class="options-item">{{ resume.education_major }} </option>
+
+                            {% endfor %}
+                        </select>
+
+                    </label>
+                    <input name="job_id" type="hidden" value="{{ object.id }}">
+                    <button class="btn btn-success" type="submit">投递</button>
+
+                    {#                    <button class="sends btn btn-secondary">我要投递</button>#}
+                </form>
+
+                <section class="bio">
             {% elif request.user.user_type == 'Employer' %}
                 <button id="edit">编辑</button>
             {% elif request.user.user_type == 'Manager' %}
@@ -50,20 +75,20 @@
     <link rel="stylesheet" href="{% static 'css/candidate.css' %}">
 {% endblock %}
 {% block js %}
-    <script>
-        $(".sends").click(function () {
-            var token = $("[name = 'csrfmiddlewaretoken']").val()
-            $.post("{% url 'accounts:resume_send' %}", {
-                    "csrfmiddlewaretoken": token,
-                    'resume':{{ request.user.id }},
-                    'job': {{ object.id }},
-                    'show': 'showssss',
-                },
-                function (data) {
-                    console.log("数据: \n" + data + "\n状态: " + data['status']);
-                });
-        });
-    </script>
+    {#    <script>#}
+    {#        $(".sends").click(function () {#}
+    {#            var token = $("[name = 'csrfmiddlewaretoken']").val()#}
+    {#            $.post("{% url 'accounts:resume_send' %}", {#}
+    {#                    "csrfmiddlewaretoken": token,#}
+    {#                    'resume':{{ request.user.id }},#}
+    {#                    'job': {{ object.id }},#}
+    {#                    'show': 'showssss',#}
+    {#                },#}
+    {#                function (data) {#}
+    {#                    console.log("数据: \n" + data + "\n状态: " + data['status']);#}
+    {#                });#}
+    {#        });#}
+    {#    </script>#}
 
     {#        e.preventDefault();#}
     {#        $.post('{% url 'accounts:resume_send' %}', {#}

@@ -1,23 +1,55 @@
 from django.http import JsonResponse, HttpResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
+from django.urls import reverse_lazy
+from django.views.generic import DeleteView
+from django.views.generic import DeleteView
+
 from accounts.models import UserInfo, Resume, Contact, Messages, MessagesDetail
 
 
-# 投递简历
+# 投递简历----START---------------------------------------
+
 def resume_send(request):
+    if request.method == "POST":
+        resume_id = request.POST.get('resume_id')
+        job_id = request.POST.get('job_id')
+
+        result = Contact.objects.get_or_create(user_from_resume_id=resume_id, user_to_job_id=job_id)
+        print(resume_id, job_id, result)
+        if result is None:
+            message = '投递失败!'
+
+        if result[1]:
+            message = '投递成功!'
+
+        else:
+            message = '该简历已经投递过了哦!'
+        return render(request, 'accounts/resume_done.html', locals())
+
+
+def send_list(request):
+    user = UserInfo.objects.filter(id=request.user.id).first()
     resume = Resume.objects.filter(username_id=request.user.id).first().id
-    print(resume)
-    job = request.POST.get('job')
-    if resume and job:
-        try:
-            Contact.objects.get_or_create(user_from_resume_id=resume, user_to_job_id=job)
-            return JsonResponse({'status': 'ok'})
-        except Contact.DoesNotExist:
-            return JsonResponse({'status': 'ko'})
-    return JsonResponse({'status': 'ko'})
+    if request.method == 'GET':
+
+        object_list_qs = Contact.objects.filter(user_from_resume_id=resume).all().order_by('-created')
+        # for object in object_list_qs:
+        #     print(object)
+        return render(request, 'accounts/list/send_list.html', locals())
+
+    else:
+        return HttpResponse('异常')
 
 
+class DeleteSendView(DeleteView):
+    model = Contact
+    template_name = 'accounts/delete/delete.html'
+
+    success_url = reverse_lazy('accounts:send_list')
+
+
+# 私信视图-START------------------------------------------------------------
 def message_detail(request, id):
     user_form = UserInfo.objects.filter(id=request.user.id).first()
     user_to = UserInfo.objects.filter(id=id).first()

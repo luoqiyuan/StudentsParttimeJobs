@@ -26,6 +26,8 @@ class UpdateCandidateView(UpdateView):
         return obj
 
     def get_success_url(self):
+        # return reverse_lazy('accounts:index')
+
         return reverse_lazy('accounts:candidate', kwargs={'id': self.kwargs['id']})
 
 
@@ -40,9 +42,10 @@ class UploadImageView(View):
         if form.is_valid():
             print(form.cleaned_data)
             form.save()
-            return JsonResponse({"status": "success"})
+            message = '更新成功'
         else:
-            return JsonResponse({"status": "fail"})
+            message = '更新失败'
+        return render(request, 'accounts/update_done.html', locals())
 
 
 class UpdateEmployerView(UpdateView):
