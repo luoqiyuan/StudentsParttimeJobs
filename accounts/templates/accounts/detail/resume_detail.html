@@ -26,13 +26,12 @@
                 <p>手机号码: {{ object.username.phone |default:"暂未提供" }}</p>
                 <p>现居地:{{ object.current_location }}</p>
             </section>
-            <hr/>
-            <h3>照片</h3>
             <section>
 
+                <h3>个人详情:</h3>
 
-                <img src="/media/{{ user.image|default:'default.jpg' }}" width="220" height="320"
-                     style="z-index: 100"/>
+
+                <p><strong>{{ object.detail }}</strong></p>
 
             </section>
             <hr/>

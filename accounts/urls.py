@@ -22,12 +22,11 @@ urlpatterns = [
     path('logout/', base_view.user_logout, name='logout'),
     #
     path('info_index/<int:pk>/', base_view.info_index, name='info_index'),
-    path('update_img/', update_view.UploadImageView.as_view(), name='update_img'),
+
     #
     path('change_password/', base_view.change_password, name='change_password'),
     # path('candidate_list/', list_view.ManageCandidateListandidate_list.as_view(), name='candidate_list'),
     path('candidate/<int:id>/', detail_view.CandidateDetail.as_view(), name='candidate'),
-    path('update_candidate/<int:id>/', update_view.UpdateCandidateView.as_view(), name='update_candidate'),
 
     path('resume_list/', list_view.ResumeList.as_view(), name='resume_list'),
     path('resume_detail/<int:id>', detail_view.ResumeDetail.as_view(), name='resume_detail'),
@@ -36,17 +35,21 @@ urlpatterns = [
     path('create_job/', create_view.CreateJob.as_view(), name='create_job'),
 
     path('employer/<int:id>/', detail_view.EmployerDetail.as_view(), name='employer'),
-    path('update_employer/<int:id>/', update_view.UpdateEmployerView.as_view(), name='update_employer'),
     path('job_list/', list_view.JobList.as_view(), name='job_list'),
     path('job_detail/<int:id>', detail_view.JobDetail.as_view(), name='job_detail'),
 
+    path('update_candidate/<int:id>/', update_view.UpdateCandidateView.as_view(), name='update_candidate'),
+    path('update_employer/<int:id>/', update_view.UpdateEmployerView.as_view(), name='update_employer'),
     path('update_job/<int:id>/', update_view.JobUpdateView.as_view(), name='update_job'),
+    path('update_img/', update_view.UploadImageView.as_view(), name='update_img'),
     path('update_resume/<int:id>/', update_view.ResumeUpdateView.as_view(), name='update_resume'),
 
     # 投递简历
     path('send_resume/', views.resume_send, name='send_resume'),
     path('send_list/', views.send_list, name='send_list'),
     path('delete_send/<int:pk>/', views.DeleteSendView.as_view(), name='delete_send'),
+    # 返回商家接收到的简历
+    path('receive_list/', views.receive_list, name='receive_list'),
 
     # 消息
     path('message_list/', views.message_list, name='message_list'),

@@ -107,7 +107,7 @@ class CreateJobForm(forms.ModelForm):
     class Meta:
         model = Job
         fields = "__all__"
-        exclude=['status']
+        exclude = ['status']
         widgets = {
             'employer': forms.HiddenInput(),
             'state': forms.HiddenInput()
@@ -148,7 +148,7 @@ class UpdateCandidateForm(forms.ModelForm):
         # exclude = (['image'])
 
 
-class UpdateEmployer(forms.ModelForm):
+class UpdateEmployerForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -160,7 +160,7 @@ class UpdateEmployer(forms.ModelForm):
         fields = ['phone', 'email', 'contact', 'company', 'city']
 
 
-class UpdateJob(forms.ModelForm):
+class UpdateJobForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -170,9 +170,27 @@ class UpdateJob(forms.ModelForm):
     class Meta:
         model = Job
         fields = '__all__'
+        exclude = (['employer', 'status'])
 
 
-class UpdateResume(forms.ModelForm):
+class ManagerUpdateJobForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for name, field in self.fields.items():
+            if name == 'requirement':
+                field.widget.attrs = {'type': 'textarea'}
+
+            field.widget.attrs = {"class": "form-control"}
+
+    class Meta:
+        model = Job
+        fields = '__all__'
+
+        # exclude = (['employer', 'status'])
+
+
+class UpdateResumeForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -182,10 +200,14 @@ class UpdateResume(forms.ModelForm):
     class Meta:
         model = Resume
         fields = '__all__'
+        widgets = {
+            'username': forms.HiddenInput()
+        }
+        exclude = (['is_active', ])
 
 
 # -------------------------------------------------------------------------------------------
-class ManagerUpdateResume(forms.ModelForm):
+class ManagerUpdateResumeForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -195,3 +217,4 @@ class ManagerUpdateResume(forms.ModelForm):
     class Meta:
         model = Resume
         fields = '__all__'
+        exclude = (['is_active', ])

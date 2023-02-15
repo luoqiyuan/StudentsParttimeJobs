@@ -5,8 +5,8 @@ from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import UpdateView
 
-from accounts.forms import UpdateEmployer, \
-    UploadImageForm, UpdateCandidateForm
+from accounts.forms import UpdateEmployerForm, \
+    UploadImageForm, UpdateCandidateForm, UpdateResumeForm, UpdateJobForm, ManagerUpdateJobForm,ManagerUpdateResumeForm
 from accounts.models import UserInfo, Resume, Job, Notice
 
 
@@ -53,7 +53,7 @@ class UpdateEmployerView(UpdateView):
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
     template_name = "accounts/update.html"
-    form_class = UpdateEmployer
+    form_class = UpdateEmployerForm
 
     def get_object(self, *args, **kwargs):
         obj = super().get_object(*args, **kwargs)
@@ -67,11 +67,13 @@ class UpdateEmployerView(UpdateView):
 
 
 class JobUpdateView(UpdateView):
+    form_class = UpdateJobForm
     model = Job
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
     template_name = "accounts/update.html"
-    fields = ['employer', 'title', 'content', 'salary', 'requirement']
+
+    # fields = [ 'title', 'content', 'salary', 'requirement']
 
     # 限制修改权限
     def get_object(self, *args, **kwargs):
@@ -83,20 +85,22 @@ class JobUpdateView(UpdateView):
 
 
 class ResumeUpdateView(UpdateView):
-    form_class = UpdateCandidateForm
+    model = Resume
+
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
     template_name = "accounts/update.html"
-    fields = '__all__'
+    form_class = UpdateResumeForm
 
     # fields = '__all__'
+
     # 限制修改权限
     def get_object(self, *args, **kwargs):
         obj = super().get_object(*args, **kwargs)
         return obj
 
     def get_success_url(self):
-        return reverse_lazy('accounts:index')
+        return reverse_lazy('accounts:resume_list')
 
 
 class ManageEmployerUpdateView(UpdateView):
@@ -118,11 +122,12 @@ class ManageEmployerUpdateView(UpdateView):
 
 class ManageResumeUpdateView(UpdateView):
     model = Resume
+    form_class = ManagerUpdateResumeForm
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
     template_name = "accounts/update.html"
 
-    # fields = '__all__'
+
     # 限制修改权限
     def get_object(self, *args, **kwargs):
         obj = super().get_object(*args, **kwargs)
@@ -134,10 +139,13 @@ class ManageResumeUpdateView(UpdateView):
 
 class ManageJobUpdateView(UpdateView):
     model = Job
+    form_class = ManagerUpdateJobForm
+
     slug_field = 'id'  # 需要查询的字段
     slug_url_kwarg = 'id'  # 为url中具体的值，/post/a/b， 则b为slug
     template_name = "accounts/update.html"
-    fields = '__all__'
+
+    # fields = '__all__'
 
     # fields = '__all__'
     # 限制修改权限

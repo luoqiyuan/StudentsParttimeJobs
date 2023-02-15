@@ -5,7 +5,7 @@ from django.urls import reverse_lazy
 from django.views.generic import DeleteView
 from django.views.generic import DeleteView
 
-from accounts.models import UserInfo, Resume, Contact, Messages, MessagesDetail
+from accounts.models import UserInfo, Resume, Contact, Messages, MessagesDetail, Job
 
 
 # 投递简历----START---------------------------------------
@@ -42,6 +42,28 @@ def send_list(request):
         return HttpResponse('异常')
 
 
+def receive_list(request):
+    user = UserInfo.objects.filter(id=request.user.id).first()
+    jobs_qs = Job.objects.filter(employer_id=user.id).all()
+    object_list_qs = Contact.objects.filter(user_to_job__employer_id=user).all()
+    # resumes = Resume.objects.filter()
+    print(object_list_qs.values())
+    #
+    # for job in jobs_qs:
+    #     resume = Contact.objects.filter(user_to_job=job).all()
+    #     if resume:
+    #         print(type(resume))
+
+    # print(jobs_qs)
+    # if request.method == 'GET':
+    #
+    #     object_list_qs = Contact.objects.filter(user_from_resume_id=resume).all().order_by('-created')
+    #     # for object in object_list_qs:
+    #     #     print(object)
+    return render(request, 'accounts/list/receive_list.html', locals())
+    #
+
+
 class DeleteSendView(DeleteView):
     model = Contact
     template_name = 'accounts/delete/delete.html'
@@ -66,13 +88,13 @@ def message_detail(request, id):
         user = UserInfo.objects.get(id=user_id)
         user2 = UserInfo.objects.get(id=user2_id)
 
-        # 一个完整的对话分为 a->b 和 b->a 两个messages对象
-        user_qs = Messages.objects.filter(user_form_id=user, user_to_id=user2).first()
-        user_to_qs = Messages.objects.filter(user_form_id=user2, user_to_id=user).first()
-
         # 这个是备用 如果双方对话没有创建则创建一个 刷新后可以获取
         # m1 = Messages.objects.get_or_create(user_form=user, user_to=user2)
         # m2 = Messages.objects.get_or_create(user_form=user2, user_to=user)
+
+        # 一个完整的对话分为 a->b 和 b->a 两个messages对象
+        user_qs = Messages.objects.filter(user_form_id=user, user_to_id=user2).first()
+        user_to_qs = Messages.objects.filter(user_form_id=user2, user_to_id=user).first()
 
         # 获取双方对话
         user_detail = MessagesDetail.objects.filter(messages_id=user_qs.id).all()

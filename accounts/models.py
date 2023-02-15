@@ -47,8 +47,7 @@ class Resume(models.Model):
     education = models.CharField(max_length=250, blank=False, verbose_name='学历')
     education_major = models.CharField(max_length=250, blank=False, verbose_name='专业')
     current_location = models.CharField(max_length=250, blank=True, verbose_name='现居住地')
-    image = models.ImageField(upload_to='user_img/%Y/%m/%d', blank=True, verbose_name='图片')
-    detail = models.TextField(verbose_name='工作经历/能力简述', blank=True)
+    detail = models.TextField(max_length=450, verbose_name='工作经历/能力简述', blank=True)
     is_active = models.BooleanField(default=True)
 
     class Meta:
@@ -60,7 +59,7 @@ class Job(models.Model):
     title = models.CharField(max_length=250, blank=True, verbose_name='招聘标题')
     content = models.CharField(max_length=250, blank=True, verbose_name='工作内容')
     salary = models.CharField(max_length=250, blank=True, verbose_name='薪资')
-    requirement = models.CharField(max_length=250, blank=True, verbose_name='岗位要求')
+    requirement = models.TextField(max_length=450, blank=True, verbose_name='岗位要求')
     status = models.CharField(
         choices=(('Pass', '通过'), ('Auditing', '审核中'), ('Failed', '未通过')),
         max_length=50, default='Auditing',
