@@ -72,16 +72,20 @@ class DeleteSendView(DeleteView):
 
 
 # 私信视图-START------------------------------------------------------------
+#  这里出现过问题 没有正确的和用户进行会话
 def message_detail(request, id):
     user_form = UserInfo.objects.filter(id=request.user.id).first()
     user_to = UserInfo.objects.filter(id=id).first()
 
-    message_qs = Messages.objects.update_or_create(user_form=user_form, user_to=user_to)
-    if message_qs[1]:
-        messages_id = message_qs[0].id
-    else:
+    message_qs = Messages.objects.filter(Q(user_form=user_form) & Q(user_to=user_to)).first()
+    messages_id = message_qs.id
 
-        messages_id = Messages.objects.filter(user_to=id).first().id
+    # message_qs = Messages.objects.update_or_create(user_form=user_form, user_to=user_to)
+    # if message_qs[1]:
+    #     messages_id = message_qs[0].id
+    # else:
+    #
+    #     messages_id = Messages.objects.filter(user_to=id).first().id
 
     def get_detail(user_id, user2_id):
 
