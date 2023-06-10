@@ -47,8 +47,7 @@ class Resume(models.Model):
     education = models.CharField(max_length=250, blank=False, verbose_name='学历')
     education_major = models.CharField(max_length=250, blank=False, verbose_name='专业')
     current_location = models.CharField(max_length=250, blank=True, verbose_name='现居住地')
-    image = models.ImageField(upload_to='user_img/%Y/%m/%d', blank=True, verbose_name='图片')
-    detail = models.TextField(verbose_name='工作经历/能力简述', blank=True)
+    detail = models.TextField(max_length=450, verbose_name='工作经历/能力简述', blank=True)
     is_active = models.BooleanField(default=True)
 
     class Meta:
@@ -60,11 +59,16 @@ class Job(models.Model):
     title = models.CharField(max_length=250, blank=True, verbose_name='招聘标题')
     content = models.CharField(max_length=250, blank=True, verbose_name='工作内容')
     salary = models.CharField(max_length=250, blank=True, verbose_name='薪资')
-    requirement = models.CharField(max_length=250, blank=True, verbose_name='岗位要求')
-    state = models.BooleanField(default=True, verbose_name='审核状态', blank=True)
+    requirement = models.TextField(max_length=450, blank=True, verbose_name='岗位要求')
+    status = models.CharField(
+        choices=(('Pass', '通过'), ('Auditing', '审核中'), ('Failed', '未通过')),
+        max_length=50, default='Auditing',
+        verbose_name='审核状态',
+
+    )
 
     class Meta:
-        ordering = ['-state']
+        ordering = ['salary']
 
 
 # 武汉盛青靖达信息咨询有限公司  公司性质  公司规模 公司地址 企业邮箱 公司官网 招聘职位 关键字 职位描述 工作内容 岗位要求
@@ -76,10 +80,13 @@ class Contact(models.Model):
     created = models.DateTimeField(auto_now_add=True, db_index=True)
 
     def __str__(self):
-        return f'{{self.created}}: {{user_from_resume}}投递给了{{user_to_job }}'
+        return f'{self.created}:{self.user_from_resume.education_major}投递给了{self.user_to_job.title}'
 
     class Meta:
         ordering = ['created']
+        # 联合唯一
+        # constraints = [
+        #     models.UniqueConstraint(fields=['user_from_resume', 'user_to_job'], name='unique_attention_contact')]
 
 
 # 公告栏

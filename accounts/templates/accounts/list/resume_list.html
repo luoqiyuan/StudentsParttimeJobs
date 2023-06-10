@@ -54,8 +54,15 @@
                         </div>
                         <p class="btn_set">
                             <a href="{% url 'accounts:resume_detail' object.id %}">详情</a>
-                            <a href="{% url 'accounts:manage_resume_update' object.id %}">编辑</a>
-                            <a href="{% url 'accounts:delete_resume' object.id %}">删除</a>
+                            {% if request.user.user_type == 'Candidate' %}
+                                <a href="{% url 'accounts:update_resume' object.id %}">编辑</a>
+                                <a href="{% url 'accounts:delete_resume' object.id %}">删除</a>
+                            {% elif request.user.user_type == 'Manager' %}
+                                <a href="{% url 'accounts:manage_resume_update' object.id %}">编辑</a>
+                                <a href="{% url 'accounts:delete_resume' object.id %}">删除</a>
+
+                            {% endif %}
+
 
                         </p>
                     </div>

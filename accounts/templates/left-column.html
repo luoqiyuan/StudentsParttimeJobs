@@ -23,8 +23,7 @@
 
                 <a href="{% url 'accounts:resume_list' %}">我的简历</a>
                 <a href="{% url 'accounts:create_resume' %}">增加简历</a>
-
-                <a href="{#% url 'accounts:borrow_record_history' %#}">我的投递记录</a>
+                <a href="{% url 'accounts:send_list' %}">我的投递记录</a>
 
 
             </div>
@@ -49,7 +48,7 @@
                 <h2 class="left">个人中心</h2>
                 <a href="{% url 'accounts:job_list' %}">我的招聘</a>
                 <a href="{% url 'accounts:create_job' %}">增加招聘</a>
-                <a href="{#% url 'accounts:borrow_record_history' %#}">投递列表</a>
+                <a href="{% url 'accounts:receive_list' %}">投递列表</a>
 
 
             </div>
@@ -57,12 +56,14 @@
         {% elif  request.user.user_type == 'Manager' %}
             <div class="flex-fill align-self-center bg-primary">
 
-                <h2 class="left ">后台管理</h2>
+                <h2 class="left bg-info">后台管理</h2>
                 <a href="{% url 'accounts:manager_candidate_list' %}">用户列表</a>
                 <a href="{% url 'accounts:manager_employer_list' %}">企业列表</a>
                 <a href="{% url 'accounts:manager_resume_list' %}">简历列表</a>
                 <a href="{% url 'accounts:manager_job_list' %}">招聘列表</a>
-                <a href="{% url 'accounts:manager_job_list' %}">公告列表</a>
+
+                <a href="{% url 'accounts:manager_notice_list' %}">公告列表</a>
+                <a href="{% url 'accounts:manager_create_notice' %}">增加公告</a>
 
                 <a href="{% url 'accounts:logout' %}">退出系统</a>
 
@@ -85,7 +86,6 @@
             <div class="flex-fill">
                 <h2 class="left">个人中心</h2>
                 <a href="{% url 'accounts:resume_list' %}">我的简历</a>
-                <a href="{#% url 'accounts:borrow_record_history' %#}">我的投递记录</a>
 
 
             </div>

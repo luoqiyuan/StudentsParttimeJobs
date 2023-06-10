@@ -18,7 +18,10 @@
              style="position: relative;top: 40px;width:100%;">
 
             {% for object in object_list %}
-
+                {#                {% if request.user.user_type == 'Manager' %}#}
+                {#                {% elif request.user.user_type == 'Candidate' %}#}
+                {#                {% elif request.user.user_type == 'Employer' %}#}
+                {#                {% endif %}#}
                 <div class="shows row">
                     <div class="imgs col-2">
 
@@ -34,7 +37,7 @@
 
                             <p style="color: rgb(23, 141, 208);">
                                 <a href="{% url 'accounts:job_detail' object.id %}">{{ object.title }}</a>&ensp;
-                                 企业名称：{{ object.employer.company }}
+                                企业名称：{{ object.employer.company }}
                                 薪资:{{ object.salary }} {{ object.content }}
                             </p>
                             <div class=" media_scretch text-justify" style="font-size: 13px;text-overflow: ellipsis;
@@ -47,11 +50,27 @@
 
 
                         </div>
+
                         <p class="btn_set">
+
                             <a href="{% url 'accounts:job_detail' object.id %}">详情</a>
+                            {#                            验证状态    #}
+
+
                             {% if request.user.user_type == 'Manager' %}
                                 <a href="{% url 'accounts:manage_job_update' object.id %}">编辑</a>
-                                <a href="{% url 'accounts:delete_job' object.id %}">删除</a>
+                                <a href="{% url 'accounts:delete_job' object.id %}">删除{{ object.state }}</a>
+                                <span class="badge bg-secondary">{{ object.get_status_display }}</span>
+{#                                {% if object.status == 'Auditing' %}#}
+{#                                    <a href="{% url 'accounts:manage_job_update' object.id %}">待审核...</a>#}
+{#                                {% elif object.status == 'Pass' %}#}
+{#                                    <a href="{% url 'accounts:manage_job_update' object.id %}">已通过</a>#}
+{#                                {% elif object.status == 'Failed' %}#}
+{#                                    <a href="{% url 'accounts:manage_job_update' object.id %}">不通过</a>#}
+{#                                {% endif %}#}
+                            {% elif request.user.user_type == 'Employer' %}
+                                <a href="{% url 'accounts:update_job' object.id %}">编辑</a>
+                                <span class="badge bg-secondary">{{ object.get_status_display }}</span>
                             {% endif %}
 
 

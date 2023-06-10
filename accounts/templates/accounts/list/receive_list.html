@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+<title>
+    {% block title %}{{ context.username }}{{ show }}管理界面{% endblock %}
+</title>
+
+
+
+{% block content %}
+
+    {% include "left-column.html" %}
+
+    <!-- list -->
+    <div class="col-md-9 ">
+        {% include "accounts/search/resume.html" %}
+
+        <div class="providerTable table-hover table-bordereds bg-info-op"
+             style="position: relative;top: 40px;width:100%;">
+
+            {% for object in object_list_qs %}
+
+                <div class="shows row">
+                    <div class="imgs col-2">
+                        {{ object.employer.company }}
+                        <a href="{% url 'accounts:resume_detail' object.user_from_resume_id %}">
+
+                            <img src="/media/{{ object.user_from_resume_id__username__image|default:'default.jpg' }}"
+                                 width="120"
+                                 height="160"
+                                 style="z-index: 100"/></a>
+                    </div>
+                    <div class="col-10">
+                        <div class="info">
+
+
+                            <p style="color: rgb(23, 141, 208);">
+
+                            </p>
+
+                            <div class=" media_scretch text-justify" style="font-size: 13px;text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;">
+
+                                <h4 class="text-success">{{ object }}</h4>
+                                <h5>{{ object.user_from_resume_id__username__image|default:'show' }}</h5>
+
+                            </div>
+
+
+                        </div>
+                        <p class="btn_set ">
+
+
+                            <a class="btn-warning" href="{% url 'accounts:resume_detail' object.user_from_resume_id %}">
+                                查看简历
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            {% endfor %}
+            {% include "pagination.html" %}
+
+        </div>
+    </div>
+
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+{% endblock %}

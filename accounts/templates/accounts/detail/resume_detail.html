@@ -17,7 +17,7 @@
             <!-- 模块间 用hr隔开-->
             <section class="bio">
                 <h1 style="background-color: coral">{{ object.username.nickname }}</h1>
-                <img src="/media/{{ user.image|default:'default.jpg' }}" width="150" height="200"
+                <img src="/media/{{ user.image|default:'default' }}" width="150" height="200"
                      style="z-index: 100"/>
 
                 <p>在读院校： {{ object.university }}</p>
@@ -26,17 +26,19 @@
                 <p>手机号码: {{ object.username.phone |default:"暂未提供" }}</p>
                 <p>现居地:{{ object.current_location }}</p>
             </section>
-            <hr/>
-            <h3>照片</h3>
             <section>
 
+                <h3>个人详情:</h3>
 
-                <img src="/media/{{ user.image|default:'default.jpg' }}" width="220" height="320"
-                     style="z-index: 100"/>
+
+                <p><strong>{{ object.detail }}</strong></p>
 
             </section>
             <hr/>
-            <a href="{% url 'accounts:add_message' object.username_id %}" class="btn btn-info">私信</a>
+            {% if request.user.user_type != 'Candidate' %}
+                <a href="{% url 'accounts:add_message' object.username_id %}" class="btn btn-info">私信</a>
+
+            {% endif %}
         </article>
     </div>
 

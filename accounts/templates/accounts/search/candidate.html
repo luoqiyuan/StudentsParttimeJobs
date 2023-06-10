@@ -1,7 +1,7 @@
-job.html<div class="search_box  list_items row">
+<div class="search_box  list_items row">
     <!-- align-items-center d-flex  flex-column -->
     <div class="search_form ">
-        <form action="{% url "accounts:candidate_list" %}" method="get">
+        <form action="{% url "accounts:manager_candidate_list" %}" method="get">
             <input type="text" name="wd" placeholder="" id="wd" value="" required>
 {#                        <input type="hidden" name="next" value="{{ next }}"/>#}
             <button class="search_btn"><i class="searchBtnIcon"></i> 搜索用户</button>
